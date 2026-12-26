@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ø104 kapak torna simülasyonu</title>
+<meta name="claude:search" content="Fanuc 2 eksen CNC torna için Ø104 flanşlı kapağın iki bağlamalı işleme simülasyonu. G kodu satır satır oynatılır, 3B parçadan talaş kalkar. Takım listesi, kesme değerleri, bağlama bilgisi ve kopyalanabilir programlar içerir. CNC lathe G-code simulator, toolpath viewer.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0c1020,#eef1fb);--zone:light-dark(#eef2ff,#151b30);--co:light-dark(#1240e0,#86a0ff);--line:light-dark(#c9d2f0,#2b3558);--mut:light-dark(#4a5478,#a9b3d3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}h2{font-size:26px;margin-bottom:14px}
+section{max-width:1240px;margin:auto;padding:32px 16px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+button[aria-pressed=true],.pri{background:#1240e0;color:#fff;border-color:#1240e0}
+:focus-visible{outline:3px solid #ff8a00;outline-offset:2px}
+pre,.scroll{overflow-x:auto}code,pre{font-family:"JetBrains Mono",monospace}
+table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-weight:600}td,th{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0 3px 7.5em;position:relative}.stack td::before{content:attr(data-l);position:absolute;left:0;color:var(--mut)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:#1240e0;color:#fff;padding:14px 16px}header h1{font-size:24px}header p{margin:4px 0 0;font-size:15px}
+#sim{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);max-width:1400px;margin:auto}
+#view{position:relative;height:clamp(300px,58vh,600px);background:linear-gradient(#dfe5ee,#aab4c4);touch-action:pan-y}#view canvas{display:block}
+#hud{position:absolute;left:12px;top:10px;color:#0c1020;font-size:14px;line-height:1.4;pointer-events:none}#hud b{font-size:17px}
+#pos{position:absolute;right:12px;top:10px;color:#0c1020;font:14px/1.45 "JetBrains Mono",monospace;text-align:right;pointer-events:none;white-space:pre}
+#code{height:clamp(300px,58vh,600px);overflow:auto;background:#0a0d18;color:#c8d2f2;font:14px/1 "JetBrains Mono",monospace;padding:8px 0;position:relative}
+#code div{padding:6px 12px;white-space:pre;cursor:pointer}#code .c{color:#8b97bf}#code .on{background:#1240e0;color:#fff}
+#ctl{grid-column:1/-1;background:var(--zone);padding:10px 16px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#seek{flex:1 0 100%;height:30px;accent-color:#1240e0;margin:0}#ctl span{display:flex;gap:4px}
+@media(max-width:700px){#sim{grid-template-columns:minmax(0,1fr)}#view{height:46vh}#code{height:154px}}
+</style></head><body>
+<header><h1>Ø104 kapak, C45 çelik</h1><p>Fanuc 2 eksen torna, iki bağlama. M4 delikler bu programda yok.</p></header>
+<div id="sim"><div id="view"><div id="hud"></div><div id="pos"></div></div><div id="code" tabindex="0" aria-label="Çalışan program"></div>
+<div id="ctl"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Zaman">
+<button id="play" class="pri">Oynat</button><button id="next">Sonraki takım</button>
+<span id="ops"><button data-o="0">1. bağlama</button><button data-o="1">2. bağlama</button></span>
+<span id="sp"><button data-s="1">1x</button><button data-s="5">5x</button><button data-s="20">20x</button></span><button id="cutb" aria-pressed="true">Kesit</button></div></div>
+<section><h2>Takımlar</h2><table class="stack" id="tt"><thead><tr><th>No<th>Takım<th>Uç<th>Yaptığı iş<th>Kesme hızı<th>İlerleme<th>Talaş</thead><tbody></tbody></table></section>
+<div style="background:var(--zone)"><section><h2>Bağlama</h2><table class="stack" id="bt"><thead><tr><th>Sıra<th>Program<th>Bağlama<th>Sıfır noktası<th>Çevrim süresi</thead><tbody></tbody></table>
+<p>Süreler hesaplanan çevrim süresidir; takım değişimi 3 sn, boşta hareket 10 m/dk alındı. Parça bağlama ve ölçme dahil değil.</p></section></div>
+<section><h2>Sanal parçanın ölçüsü</h2><p>Programlar 0,05 mm aralıklı sanal bir stokta çalıştırıldı. Boşta harekette parçaya çarpma bulunmadı. Ayna, tutucu gövdesi ve taret çarpışması ile takım esnemesi hesaba girmez.</p>
+<table id="mt"><thead><tr><th>Yer<th>Resim<th>Sonuç</thead><tbody></tbody></table></section>
+<div style="background:var(--zone)"><section><h2>Programlar</h2><div id="pr"></div></section></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="engine.js"></script><script src="programs.js"></script>
+<script>
+{const $=i=>document.getElementById(i),C=window.CNC,P=['O1010','O1020'].map(k=>C.parse(PROGRAMS[k]));
+const s1=C.run(P[0],C.raw()),fin=C.run(P[1],C.flip(s1)),tr=(v,d=2)=>v.toFixed(d).replace('.',','),mmss=t=>Math.floor(t/60)+' dk '+Math.round(t%60)+' sn';
+const TT=[['T01','Dış kaba, PCLNR 2525M12','CNMG 120408, P25','Alın ve dış çap kaba','180 m/dk','0,20–0,25 mm/dev','en çok 1,5 mm'],['T02','Dış finiş, MVJNR 2525M16','VNMG 160404, P15','Alın, Ø104, Ø80, Ø79 boşaltma finiş','220 m/dk','0,12 mm/dev','0,2 mm; boşaltmada 0,65 mm'],['T03','U-matkap Ø28, 2xD','Matkabın kendi ucu, P25','Boydan boya delik','1700 dev/dk (150 m/dk)','0,08 mm/dev','dolu'],['T04','Delik kateri Ø20, A20 SCLCR 09','CCMT 09T304, P25','Ø30 ve Ø65 kaba, finiş','160 / 180 m/dk','0,15 / 0,10 mm/dev','en çok 1,5 mm'],['T06','Dış kanal kateri 2525','1,5 mm kanal ucu, P30','O-ring kanalı ve 5,2 mm kanal','100 m/dk','0,05 mm/dev','1,5 mm uç eni']];
+const rows=(id,a)=>{const h=[...$(id).querySelectorAll('th')].map(x=>x.textContent);$(id).tBodies[0].innerHTML=a.map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${h[i]}">${c}</td>`).join('')+'</tr>').join('')};
+rows('tt',TT);rows('bt',[['1','O1010, flanş tarafı','Sert ayna, ham Ø110’dan 10 mm tut. Parçanın arkasında en az 5 mm boşluk bırak, matkap çıkıyor.','Bitmiş flanş altı; ham alın Z+2,5',mmss(P[0].time)],['2','O1020, gövde tarafı','Yumuşak ayak, Ø104’e borlanmış. 4 mm tut, flanş altı tam dayalı.','Bitmiş üst alın; ham alın Z+2,5',mmss(P[1].time)]]);
+const at=(a,z)=>2*a[Math.round((C.ZT-z)/C.DZ-.5)];
+rows('mt',[['Dış gövde','Ø80 0/−0,2',-9,'o'],['Geniş kanal','Ø76 0/−0,5',-5,'o'],['O-ring kanalı','Ø77,4 (ref.)',-10.7,'o'],['Boşaltma','0,5 derin (Ø79)',-14.2,'o'],['Flanş','Ø104',-17,'o'],['İç çap','Ø65',-6,'n'],['Delik','Ø30',-17,'n']].map(r=>[r[0],r[1],'Ø'+tr(at(fin[r[3]],r[2]))]).concat([['Boy','20','20,00']]));
+$('pr').innerHTML=['O1010','O1020'].map((k,i)=>`<details ${i?'':'open'}><summary style="font-weight:600;padding:12px 0;cursor:pointer">${k}, ${i+1}. bağlama</summary><button data-c="${k}">Kopyala</button><pre style="font-size:14px;line-height:1.5;max-height:420px;overflow:auto"></pre></details>`).join('');
+$('pr').querySelectorAll('pre').forEach((p,i)=>p.textContent=PROGRAMS[['O1010','O1020'][i]]);
+$('pr').onclick=e=>{const k=e.target.dataset.c;if(k)navigator.clipboard.writeText(PROGRAMS[k]).then(()=>e.target.textContent='Kopyalandı',()=>e.target.textContent='Kopyalanamadı, metni seç')};
+// ---- 3B sahne: X = tezgâh Z, Y = yarıçap
+const V=$('view'),R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;V.prepend(R.domElement);
+const S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,1,2000);S.add(new THREE.HemisphereLight(0xffffff,0x59627a,.85));
+const li=(x,y,z,p)=>{const l=new THREE.DirectionalLight(0xffffff,p);l.position.set(x,y,z);S.add(l)};li(120,160,200,.7);li(200,40,-60,.35);
+const M=(c,m=.5,r=.4,o={})=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,side:2,...o});
+const mP=M(0xc3cad4,.35,.38),mC=M(0xff8a2a,0,.8),mD=M(0x39404d,.4,.5),mJ=M(0x6d7788,.4,.45),mH=M(0x2a303c,.4,.5),mY=M(0xf2c230,.2,.4);
+const part=new THREE.Mesh(new THREE.BufferGeometry(),mP),cap=new THREE.Mesh(new THREE.BufferGeometry(),mC),cap2=new THREE.Mesh(new THREE.BufferGeometry(),mC);S.add(part,cap,cap2);
+const chucks=[[-12.5,-22.5,55],[-16,-20,52]].map(([j,b,r])=>{const g=new THREE.Group(),c=new THREE.Mesh(new THREE.CylinderGeometry(92,92,40,64),mD);c.rotation.z=Math.PI/2;c.position.x=-68;g.add(c);
+ for(const d of[105,225,345]){const h=new THREE.Group(),a=new THREE.Mesh(new THREE.BoxGeometry(j+48,86-r,30),mJ),l=new THREE.Mesh(new THREE.BoxGeometry(b+48,24,30),mJ);a.position.set((j-48)/2,(86+r)/2,0);l.position.set((b-48)/2,r-12,0);h.add(a,l);h.rotation.x=d*Math.PI/180;g.add(h)}S.add(g);return g});
+const ext=(pts,t,m,z=0)=>{const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(...p)));const q=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false}),m);q.position.z=z-t;return q},box=(w,h,d,x,y,z,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.set(x,y,z);return q};
+const rh=(k,th,L,s=1)=>{const a=[Math.sin(k),s*Math.cos(k)],b=[Math.cos(th),s*Math.sin(th)];return[[0,0],[L*b[0],L*b[1]],[L*(a[0]+b[0]),L*(a[1]+b[1])],[L*a[0],L*a[1]]]},rad=Math.PI/180;
+const tools={};{const g=k=>{const q=new THREE.Group();S.add(q);return tools[k]=q};
+ let t=g(1);t.add(ext(rh(5*rad,5*rad,12),4.7,mY),box(24,90,25,14,54,-13,mH),box(11,10,18,7.5,8,-14,mH));
+ t=g(2);t.add(ext(rh(3*rad,52*rad,16),4.7,mY),box(24,90,25,15,64,-13,mH),box(10,14,12,8,15,-11,mH));
+ t=g(3);const cy=(r,l,x,m)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,40),m);q.rotation.z=Math.PI/2;q.position.x=x;return q};t.add(cy(13.6,58,30.5,mJ),cy(22,14,66,mH),cy(16,40,90,mH),box(3,13.5,4,1.5,7.2,1,mY),box(3,11,4,1.5,-6,1,mY));
+ t=g(4);const b=cy(10,96,50,mH);b.position.y=-12;b.position.z=-3;t.add(b,ext(rh(5*rad,5*rad,9,-1),4,mY,8));
+ t=g(6);t.add(ext([[0,0],[1.5,0],[1.4,16],[.1,16]],4,mY),box(24,84,25,12.5,57,-13,mH),box(1.2,14,12,.75,11,-10,mH))}
+const chips=Array.from({length:50},()=>{const q=new THREE.Mesh(new THREE.TorusGeometry(1.1,.3,4,8,4.5),M([0x7b8fc4,0xc79a4b,0x9aa3b5][Math.random()*3|0],.5,.4));q.visible=false;q.v=[0,0,0];S.add(q);return q});let ci=0;
+function dp(p,e){const k=new Uint8Array(p.length);k[0]=k[p.length-1]=1;const st=[[0,p.length-1]];while(st.length){const[a,b]=st.pop();const[ax,ay]=p[a],dx=p[b][0]-ax,dy=p[b][1]-ay,l=Math.hypot(dx,dy)||1;let m=e,j=0;for(let i=a+1;i<b;i++){const d=Math.abs((p[i][0]-ax)*dy-(p[i][1]-ay)*dx)/l;if(d>m){m=d;j=i}}if(j){k[j]=1;st.push([a,j],[j,b])}}return p.filter((_,i)=>k[i])}
+let section=true;
+function mesh(s){let a=0,b=C.N-1;while(a<b&&s.o[a]-s.n[a]<.05)a++;while(b>a&&s.o[b]-s.n[b]<.05)b--;const O=[],I=[];O.push([C.zi(a)+C.DZ/2,s.o[a]]);I.push([C.zi(a)+C.DZ/2,s.n[a]]);for(let i=a;i<=b;i++){O.push([C.zi(i),s.o[i]]);I.push([C.zi(i),Math.min(s.n[i],s.o[i])])}O.push([C.zi(b)-C.DZ/2,s.o[b]]);I.push([C.zi(b)-C.DZ/2,s.n[b]]);
+ const L=dp(O,.02).concat(dp(I,.02).reverse()),n=section?60:80,f0=section?90*rad:0,f1=360*rad,ps=[],nr=[];
+ for(let i=0;i<L.length;i++){const p=L[i],q=L[(i+1)%L.length],dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);if(l<1e-6||(p[1]<.01&&q[1]<.01))continue;const nx=dy/l,ny=-dx/l; // dışa bakan normal
+  const v=(z,r,c,w)=>{ps.push(z,r*c,r*w);nr.push(nx,ny*c,ny*w)};
+  for(let k=0;k<n;k++){const A=f0+(f1-f0)*k/n,B=f0+(f1-f0)*(k+1)/n,ca=Math.cos(A),sa=Math.sin(A),cb=Math.cos(B),sb=Math.sin(B);v(...p,ca,sa);v(...q,ca,sa);v(...q,cb,sb);v(...p,ca,sa);v(...q,cb,sb);v(...p,cb,sb)}}
+ const g=part.geometry;g.dispose();const G=part.geometry=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(ps,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(nr,3));
+ cap.visible=cap2.visible=section;if(section){cap.geometry.dispose();cap.geometry=cap2.geometry=new THREE.ShapeGeometry(new THREE.Shape(L.map(p=>new THREE.Vector2(...p))));cap2.rotation.x=90*rad}}
+// ---- oynatma
+let op=0,t=0,speed=5,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,st,mi,mf,spin=0,dirty=true,line=-1;
+const loc=u=>{const m=P[op].moves;let i=m.findIndex(q=>u<q.t0+q.dt);if(i<0)i=m.length-1;const q=m[i];return[i,q.dt?Math.min(1,(u-q.t0)/q.dt):1]};
+function seek(u){t=Math.max(0,Math.min(u,P[op].time));const[i,f]=loc(t);st=C.copy(P[op].snap[i]);C.advance(st,P[op].moves[i],0,f);mi=i;mf=f;dirty=true}
+function step(u){t=Math.min(u,P[op].time);const[i,f]=loc(t),m=P[op].moves;let c=0;while(mi<i){c=Math.max(c,C.advance(st,m[mi],mf,1));mi++;mf=0}if(f>mf)c=Math.max(c,C.advance(st,m[mi],mf,f));mf=f;if(c>.001)dirty=true;return c}
+function load(o){op=o;$('ops').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===o));$('code').innerHTML='';P[o].lines.forEach((l,i)=>{const d=document.createElement('div');d.textContent=l||' ';if(l[0]==='(')d.className='c';d.onclick=()=>{const q=P[op].moves.find(q=>q.ln>=i);if(q)seek(q.t0)};$('code').append(d)});line=-1;chucks.forEach((c,i)=>c.visible=i===o);seek(0)}
+const JOB={1:'Kaba tornalama',2:'Finiş',3:'Delme',4:'Delik işleme',6:'Kanal açma'};
+function ui(){const q=P[op].moves[mi],x=q.tool?C.HOME.r:q.a[1]+(q.b[1]-q.a[1])*mf,z=q.tool?C.HOME.z:q.a[0]+(q.b[0]-q.a[0])*mf;
+ for(const k in tools){tools[k].visible=+k===q.T&&!(q.tool&&mf<.5);tools[k].position.set(z,x,+k===4?.0:0)}
+ $('hud').innerHTML=q.T?`<b>T0${q.T} ${JOB[q.T]}</b><br>${C.TOOLS[q.T].name}`:'<b>Hazır</b>';
+ $('pos').textContent=`X ${tr(2*x)}\nZ ${tr(z)}\nS ${q.S?Math.round(C.rpm(q,x)):0}\n${q.tool?'Takım':q.G?'F '+tr(q.F):'G00'}`;
+ if(!drag)$('seek').value=1000*t/P[op].time;$('play').textContent=play?'Durdur':'Oynat';
+ if(q.ln!==line){line=q.ln;const c=$('code');c.querySelector('.on')?.classList.remove('on');const d=c.children[line];d.classList.add('on');c.scrollTop=d.offsetTop-c.clientHeight/2+14}return[x,z,q]}
+let drag=false,yaw=.62,pit=.42,pd=null,last=0;
+$('seek').oninput=e=>{drag=true;seek(e.target.value/1000*P[op].time)};$('seek').onchange=()=>drag=false;
+$('play').onclick=()=>{if(!play&&t>=P[op].time)op?load(0):seek(0);play=!play};
+$('next').onclick=()=>{const q=P[op].moves.find(q=>q.tool&&q.t0>t+.01);q?seek(q.t0):load(op?0:1)};
+$('ops').onclick=e=>{if(e.target.dataset.o)load(+e.target.dataset.o)};
+const setS=v=>{speed=v;$('sp').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===v))};$('sp').onclick=e=>{if(e.target.dataset.s)setS(+e.target.dataset.s)};setS(5);
+$('cutb').onclick=()=>{section=!section;$('cutb').setAttribute('aria-pressed',section);dirty=true};
+V.onpointerdown=e=>{pd=[e.clientX,e.clientY];V.setPointerCapture(e.pointerId)};V.onpointermove=e=>{if(pd){yaw-=(e.clientX-pd[0])*.008;pit=Math.max(-.3,Math.min(1.3,pit+(e.clientY-pd[1])*.006));pd=[e.clientX,e.clientY]}};V.onpointerup=V.onpointercancel=()=>pd=null;
+function size(){const w=V.clientWidth,h=V.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}const ro=new ResizeObserver(size);ro.observe(V);size();
+function draw(dt){const D=Math.max(255,255*1.25/cam.aspect);cam.position.set(D*Math.sin(yaw)*Math.cos(pit)-4,D*Math.sin(pit)+8,D*Math.cos(yaw)*Math.cos(pit));cam.lookAt(-4,8,0);
+ if(dirty){mesh(st);dirty=false}const r=ui();chucks[op].rotation.x=part.rotation.x=section?0:spin;
+ for(const c of chips)if(c.visible){c.v[1]-=300*dt;c.position.x+=c.v[0]*dt;c.position.y+=c.v[1]*dt;c.position.z+=c.v[2]*dt;c.rotation.x+=dt*9;if(c.position.y<-110)c.visible=false}
+ R.render(S,cam);return r}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;let c=0;if(play){spin+=dt*9;c=step(t+dt*speed);if(t>=P[op].time){if(op===0)load(1);else play=false}}
+ const[x,z,q]=draw(dt);if(play&&c>.03&&!q.tool){const k=chips[ci++%chips.length];k.visible=true;k.position.set(z,Math.max(x,3),4);k.v=[20+Math.random()*50,30+Math.random()*70,30+Math.random()*70]}requestAnimationFrame(frame)}
+load(0);seek(P[0].moves.find(q=>q.G===1).t0);window.T={load,seek,draw,P,stop:()=>play=false};requestAnimationFrame(frame)}
+</script></body></html>

@@ -1,0 +1,47 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "cover",
+  "createdOnFiles": {
+    "at": "2026-11-28T17:30:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "fredoka": {
+      "family": "Fredoka",
+      "href": "https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&display=swap"
+    },
+    "nunito": {
+      "family": "Nunito",
+      "href": "https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "what",
+    "history",
+    "who",
+    "apply",
+    "score",
+    "clues"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Testin ne olduğu ve tarihi",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Uygulama ve puanlama",
+      "start": "who"
+    }
+  },
+  "title": "Bender-Gestalt Görsel Algı Testi"
+}

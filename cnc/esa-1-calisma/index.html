@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ESA-1 Çalışma Simülasyonu</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f4f1;--fg:#1d2327;--mut:#5b6670;--panel:#e4e7e2;--steel:#9aa5ad;--dark:#4a555d;--blade:#c9d1d6;--prof:#d98e2b;--back:#a8691a;--hot:#e0472b;--air:#2b7fd9;--line:#c3c9c4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15191c;--fg:#e6eaec;--mut:#98a4ac;--panel:#222a2f;--steel:#6d7a83;--dark:#aab5bc;--blade:#d5dde2;--prof:#e0a043;--back:#8a5a1c;--hot:#ff6a4d;--air:#5aa5f0;--line:#323c42}}
+:root[data-theme="dark"]{--bg:#15191c;--fg:#e6eaec;--mut:#98a4ac;--panel:#222a2f;--steel:#6d7a83;--dark:#aab5bc;--blade:#d5dde2;--prof:#e0a043;--back:#8a5a1c;--hot:#ff6a4d;--air:#5aa5f0;--line:#323c42}
+html,body{height:auto;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding:16px;max-width:900px;margin:0 auto}
+h1{font-size:1.35rem;margin:0 0 2px}
+p.s{margin:0 0 12px;color:var(--mut);font-size:.9rem}
+svg{width:100%;height:auto;background:var(--panel);border-radius:10px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}
+button{background:var(--fg);color:var(--bg);border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
+button.g{background:transparent;color:var(--fg);border:1px solid var(--mut)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--air);outline-offset:2px}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+li{padding:8px 10px;border-radius:8px;border:1px solid var(--line);color:var(--mut);font-size:.9rem}
+li.on{border-color:var(--hot);color:var(--fg);background:var(--panel);font-weight:600}
+.n{font-size:.85rem;color:var(--mut);margin-top:12px}
+</style>
+</head>
+<body>
+<h1>ESA-1 işleme grubu: çalışma döngüsü</h1>
+<p class="s">STEP dosyasındaki parça isimlerinden çıkarılan şematik animasyon. Gerçek kinematik veya ölçüler değildir.</p>
+
+<svg viewBox="0 0 800 400" role="img" aria-label="Testere makinesinin şematik çalışma animasyonu">
+  <rect x="60" y="340" width="680" height="34" fill="var(--steel)"/>
+  <rect x="80" y="374" width="22" height="16" fill="var(--dark)"/><rect x="698" y="374" width="22" height="16" fill="var(--dark)"/>
+  <text x="400" y="362" text-anchor="middle" font-size="12" fill="var(--bg)">sigma profil gövde</text>
+  <rect x="140" y="188" width="520" height="10" fill="var(--dark)"/>
+  <g id="rack" stroke="var(--mut)" stroke-width="2"></g>
+  <text x="150" y="180" font-size="12" fill="var(--mut)">HGR20 ray + kremayer (mod 2)</text>
+
+  <rect id="stock" x="370" y="275" width="60" height="60" fill="var(--back)" rx="2"/>
+  <g id="pieceG"><rect id="piece" x="370" y="275" width="60" height="60" fill="var(--prof)" rx="2"/></g>
+
+  <g id="car">
+    <rect x="-38" y="150" width="76" height="42" fill="var(--steel)" rx="4"/>
+    <rect x="-30" y="108" width="60" height="42" fill="var(--dark)" rx="4"/>
+    <text x="0" y="133" text-anchor="middle" font-size="11" fill="var(--bg)">servo</text>
+    <circle id="pin" cx="0" cy="198" r="10" fill="none" stroke="var(--fg)" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="-3" y="192" width="6" height="114" fill="var(--steel)"/>
+    <g id="bl"><circle cx="0" cy="306" r="34" fill="var(--blade)" stroke="var(--dark)" stroke-width="2"/>
+      <circle cx="0" cy="306" r="6" fill="var(--dark)"/>
+      <g stroke="var(--dark)" stroke-width="3"><line x1="0" y1="266" x2="0" y2="272"/><line x1="0" y1="340" x2="0" y2="346"/><line x1="-40" y1="306" x2="-34" y2="306"/><line x1="34" y1="306" x2="40" y2="306"/><line x1="-28" y1="278" x2="-24" y2="282"/><line x1="28" y1="278" x2="24" y2="282"/><line x1="-28" y1="334" x2="-24" y2="330"/><line x1="28" y1="334" x2="24" y2="330"/></g>
+    </g>
+  </g>
+
+  <rect x="352" y="70" width="16" height="64" fill="var(--steel)" rx="2"/><rect x="432" y="70" width="16" height="64" fill="var(--steel)" rx="2"/>
+  <rect id="r1" x="358" y="134" width="4" height="100" fill="var(--air)"/><rect id="r2" x="438" y="134" width="4" height="100" fill="var(--air)"/>
+  <rect id="pad" x="345" y="234" width="110" height="9" fill="var(--air)" rx="2"/>
+  <text x="400" y="62" text-anchor="middle" font-size="12" fill="var(--mut)">üst baskı pistonları (Festo DSNU)</text>
+
+  <text id="st" x="20" y="30" font-size="15" font-weight="600" fill="var(--fg)">Hazır</text>
+  <text id="ct" x="780" y="30" text-anchor="end" font-size="15" fill="var(--fg)">Kesilen: 0</text>
+  <text x="400" y="392" text-anchor="middle" font-size="12" fill="var(--mut)">profil kesit görünümü (profil ekranın içine doğru ilerler)</text>
+</svg>
+
+<div class="row">
+  <button id="go">Duraklat</button>
+  <button id="rs" class="g">Sıfırla</button>
+  <label>Hız <input id="sp" type="range" min="0.25" max="3" step="0.25" value="1"></label>
+</div>
+<ol id="ls"></ol>
+<p class="n">Kaynak: parça adları (Gamak motor 1,5 kW, EM3A servo 0,75 kW, kremayer-pinyon, ray, piston, kertme testere). Döngü sırası tahmindir.</p>
+
+<script>
+const N=["Üst baskı iner","Testere döner","Testere kesim yönünde ilerler","Parça düşer","Testere geri döner","Baskı kalkar","Profil ileri beslenir"];
+const D=[.8,.5,2.2,.8,1.2,.6,.8];
+const $=id=>document.getElementById(id);
+const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+const rack=$("rack");let h="";for(let x=146;x<660;x+=9)h+=`<line x1="${x}" y1="198" x2="${x}" y2="205"/>`;rack.innerHTML=h;
+$("ls").innerHTML=N.map((n,i)=>`<li id="l${i}">${i+1}. ${n}</li>`).join("");
+let ph=0,t=0,run=true,cnt=0,ang=0,last=performance.now(),spin=0,bx=200;
+function draw(){
+  const p=Math.min(t/D[ph],1),e=ease(p);
+  const clamp=ph==0?e:ph<5?1:ph==5?1-e:0;
+  spin=ph==1?p:ph==2||ph==3?1:ph==4?1-p:0;
+  bx=ph==2?200+400*e:ph==3?600:ph==4?600-400*e:200;
+  const py=234+clamp*33;
+  $("pad").setAttribute("y",py);
+  ["r1","r2"].forEach(i=>$(i).setAttribute("height",py-134));
+  $("car").setAttribute("transform",`translate(${bx},0)`);
+  $("pin").setAttribute("transform",`rotate(${bx*2.2} 0 198)`);
+  $("bl").setAttribute("transform",`rotate(${ang} 0 306)`);
+  let pa=1,dy=0,rot=0,sc=1;
+  if(ph==3){dy=p*p*130;rot=p*30;pa=1-p*.8}
+  else if(ph==4||ph==5){pa=0}
+  else if(ph==6){pa=e;sc=.92+.08*e}
+  const g=$("pieceG");
+  g.setAttribute("opacity",pa);
+  g.setAttribute("transform",`translate(400 ${305+dy}) rotate(${rot}) scale(${sc}) translate(-400 -305)`);
+  $("stock").setAttribute("transform","translate(400 305) scale(.9) translate(-400 -305)");
+  $("st").textContent=N[ph];
+  $("ct").textContent="Kesilen: "+cnt;
+  N.forEach((_,i)=>$("l"+i).className=i==ph?"on":"");
+}
+function tick(now){
+  const dt=Math.min((now-last)/1000,.1);last=now;
+  if(run){
+    const s=+$("sp").value;
+    t+=dt*s;ang+=dt*s*spin*900;
+    if(t>=D[ph]){t-=D[ph];ph=(ph+1)%D.length;if(ph==3)cnt++}
+  }
+  draw();requestAnimationFrame(tick);
+}
+$("go").onclick=()=>{run=!run;$("go").textContent=run?"Duraklat":"Devam"};
+$("rs").onclick=()=>{ph=0;t=0;cnt=0;ang=0};
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){run=false;$("go").textContent="Devam"}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

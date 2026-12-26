@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Sabaha Kadar</title>
+<meta name="claude:search" content="Sabaha Kadar, iki dakikalık sessiz anlatımlı bir kısa film. Karanlık bir odada ekrandan çıkan bir imleç, gece boyunca ışıktan bir makine kurar. Sayfada film izlenir ve telefona video dosyası olarak kaydedilir. Siyah zeminli, tek videolu bir sinema sayfası.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#050608;color:#f3e9da;font:17px/1.5 -apple-system,"Helvetica Neue",Inter,Arial,sans-serif;display:grid;align-content:center;gap:28px;padding:24px 0;overflow-x:clip}
+video{display:block;width:100%;max-width:1240px;margin:auto;aspect-ratio:1920/804;background:#000}
+main{width:min(100% - 32px,480px);margin:0 auto;display:grid;gap:14px;text-align:center}
+h1{font-size:34px;line-height:1.05;font-weight:300;margin:0;text-wrap:balance}
+p{margin:0;color:#b9ad9c}
+button{min-height:56px;border:0;border-radius:14px;background:#ffc98a;color:#1b1006;font:600 18px/1 inherit;font-family:inherit;padding:0 20px;position:relative;overflow:hidden;cursor:pointer}
+button span{position:relative}
+button i{position:absolute;inset:0 auto 0 0;width:0;background:#ffe3bf}
+button:disabled{cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<video id="v" src="film.mp4" poster="kapak.jpg" controls playsinline preload="metadata" aria-label="Sabaha Kadar, kısa film"></video>
+<main>
+<h1>Sabaha Kadar</h1>
+<button id="b"><i id="c"></i><span id="t">Telefona kaydet (30 MB)</span></button>
+<p id="d" role="status">Çıkan onayı kabul et, sonra menüden Videoyu Kaydet'i seç.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),b=$('b'),t=$('t'),c=$('c'),d=$('d');
+let dosya=null;
+const izin=window.claude?.use?window.claude.use('downloads'):Promise.resolve(null);
+const hata={declined:'Kaydetme iptal edildi. Yeniden denemek için düğmeye bas.',rate_limited:'Az önce bir onay açıldı. Biraz bekleyip yeniden dene.',too_large:'Dosya bu uygulama için büyük geldi.',host_unavailable:'Bu uygulama dosya kaydedemiyor. Sayfayı Safari’de aç ve yeniden dene.'};
+async function indir(){
+  if(dosya)return dosya;
+  const r=await fetch('film.mp4');if(!r.ok)throw{code:'ag'};
+  if(!r.body){dosya=await r.blob();return dosya}
+  const top=+r.headers.get('content-length')||29905081,o=r.body.getReader(),p=[];let n=0;
+  for(;;){const{done,value}=await o.read();if(done)break;p.push(value);n+=value.length;const y=Math.min(100,Math.round(n/top*100));c.style.width=y+'%';t.textContent='Hazırlanıyor, %'+y}
+  dosya=new Blob(p,{type:'video/mp4'});return dosya}
+b.addEventListener('click',async()=>{
+  b.disabled=true;
+  try{
+    const f=await indir();t.textContent='Onayını bekliyor';
+    const s=await izin;if(!s)throw{code:'host_unavailable'};
+    await s.save({filename:'Sabaha Kadar.mp4',data:f});
+    t.textContent='Yeniden kaydet';d.textContent='Dosya telefonuna verildi. Açılan menüden Videoyu Kaydet’i seç.'
+  }catch(e){t.textContent='Telefona kaydet (30 MB)';d.textContent=hata[e?.code]||'Kaydedilemedi. Bağlantını kontrol edip yeniden dene.'}
+  b.disabled=false});
+}
+</script>
+</body></html>

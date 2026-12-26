@@ -1,0 +1,109 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Gül Geç</title>
+<meta name="claude:search" content="Gül Geç, tek odada geçen 3D bir eleme oyunu. Altı karakter İlk Gülen Kaybeder ve Doğru Kapı turlarında yarışır. İzleyici odaya sürprizler ekler ve sona kalanı izler.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box}
+html,body{height:100%;margin:0}body{background:#1c1635;color:#fff6ea;font:14px/1.4 system-ui,sans-serif;display:flex;flex-direction:column}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none}canvas{display:block}
+#hud{position:absolute;left:8px;right:8px;top:8px;text-align:center;font-weight:700;background:#2e2550dd;border-radius:99px;padding:6px}
+.tag{position:absolute;transform:translate(-50%,-100%);width:max-content;max-width:min(220px,65%);text-align:center;pointer-events:none}
+.tag p{margin:0 0 4px;background:#fff6ea;color:#241b3a;border-radius:14px;padding:7px 10px;font-weight:600}.tag p:empty{display:none}.tag b{background:#1c1635;border-radius:9px;padding:1px 8px;font-size:12px}
+#zoom{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
+#bar{background:#2e2550;padding:10px;border-radius:20px 20px 0 0}#story{margin:0 0 8px;height:4.2em;overflow:auto}
+.row{display:flex;gap:6px;margin-top:6px}button,input{font:inherit;border:0;border-radius:12px;padding:10px}
+button{background:#4a3d78;color:#fff6ea;font-weight:700}.row button{flex:1}#play{background:#ffb347;color:#241b3a}input{flex:1;min-width:0;background:#fff6ea;color:#241b3a}
+</style></head><body>
+<div id="stage"><div id="hud">6 yarışmacı</div><div id="zoom"><button id="zi" aria-label="Yakınlaştır">＋</button><button id="zo" aria-label="Uzaklaştır">－</button></div></div>
+<div id="bar"><p id="story" aria-live="polite">Kurallar: Gülme turunda ilk gülen elenir. Kapı turunda tuzak kapıyı seçenlerden biri elenir. Sona kalan kazanır.</p>
+<div class="row"><button id="play">▶ Başlat</button><button id="snd">Ses aç</button><button id="reset">Yeni oyun</button></div>
+<div class="row"><button data-e="Tavandan dev bir lastik ördek indi">🦆 Ördek</button><button data-e="Ortaya bir sürü muz kabuğu saçıldı">🍌 Muz</button><button data-e="Oda bir anda diskoya döndü">🪩 Disko</button></div>
+<div class="row"><input id="ev" placeholder="Odada ne olsun?" maxlength="150"><button id="add" style="flex:none">Ekle</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),stage=$('stage'),V=THREE.Vector3;
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;stage.prepend(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x1c1635);const cam=new THREE.PerspectiveCamera(45,1,.1,100);
+const hemi=new THREE.HemisphereLight(0xfff0dd,0x40305a,.6);S.add(hemi);const sun=new THREE.DirectionalLight(0xffd9a8,.55);sun.position.set(4,9,6);sun.castShadow=true;S.add(sun);
+const grad=new THREE.DataTexture(new Uint8Array([90,90,90,170,170,170,240,240,240]),3,1,THREE.RGBFormat);grad.needsUpdate=true;
+const ink=new THREE.MeshBasicMaterial({color:0x140d26,side:THREE.BackSide});
+function mesh(g,c,x,y,z,par=S,line){const m=new THREE.Mesh(g,new THREE.MeshToonMaterial({color:c,gradientMap:grad}));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;par.add(m);if(line){const o=new THREE.Mesh(g,ink);o.scale.setScalar(1.07);m.add(o)}return m}
+const box=(a,b,c)=>new THREE.BoxGeometry(a,b,c),ball=r=>new THREE.SphereGeometry(r,28,20),cyl=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,28);
+for(let i=-5;i<5;i++)for(let j=-4;j<5;j++)mesh(box(.98,.3,.98),(i+j)%2?0xb98560:0xa87450,i+.5,-.15,j);
+const wall=mesh(box(10,4,.3),0x5d7fb0,0,2,-4.65);mesh(box(.3,4,9),0x52709c,-5.15,2,0);
+const doors=[-2.6,0,2.6].map((x,i)=>{mesh(box(1.7,2.8,.1),0x140d26,x,1.4,-4.46);const g=new THREE.Group();g.position.set(x-.75,0,-4.35);S.add(g);mesh(box(1.5,2.7,.14),[0xe2634f,0xe8b73f,0x74b35c][i],.75,1.35,0,g,true);mesh(ball(.1),0xfff6ea,1.25,1.3,.14,g);for(let k=0;k<=i;k++)mesh(ball(.12),0xfff6ea,.75+(k-i/2)*.3,2.2,.1,g);return {g,x,open:0}});
+mesh(box(.8,.5,5),0x6b4a38,-4.4,.25,.3,S,true);
+const duck=new THREE.Group();S.add(duck);duck.position.set(3.6,8,-2);mesh(ball(.8),0xffd42a,0,.8,0,duck,true);mesh(ball(.5),0xffd42a,0,1.8,.3,duck,true);mesh(box(.4,.15,.4),0xff8a2a,0,1.7,.85,duck);
+const bananas=new THREE.Group();bananas.visible=false;S.add(bananas);for(let i=0;i<9;i++)mesh(new THREE.TorusGeometry(.2,.07,8,14,2.4),0xffe04a,Math.random()*6-3,.08,Math.random()*4-1,bananas).rotation.set(1.57,0,i);
+const names=['Bora','Ada','Miro','Zed','Nova','Eko'],cols=[0xe2634f,0x4f8fd6,0x74b35c,0x9a6fc4,0xe688a8,0x35b9a8],traits=['ciddi ve inatçı','zeki, kurnaz','saf ve neşeli','kuşkucu','gösteriş meraklısı','sessiz, kuru mizahlı'];
+const P=names.map((n,i)=>{const g=new THREE.Group();S.add(g);
+ mesh(cyl(.25,.48,.9),cols[i],0,.65,0,g,true);const head=mesh(ball(.42),cols[i],0,1.45,0,g,true);
+ [-.15,.15].forEach(x=>{mesh(ball(.11),0xffffff,x,.07,.37,head);mesh(ball(.055),0x140d26,x,.07,.47,head)});
+ const mouth=mesh(ball(.07),0x3a1420,0,-.15,.4,head);mouth.scale.set(1.8,.4,.5);
+ const arms=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(s*.36,1,0);g.add(a);mesh(cyl(.09,.09,.55),cols[i],s*.05,-.26,0,a,true);return a});
+ const home=new V((i%3-1)*2.1+(i>2?.7:-.3),0,i>2?1.9:-.4);g.position.copy(home);
+ const tag=document.createElement('div');tag.className='tag';const p_=document.createElement('p'),b=document.createElement('b');b.textContent=n;tag.append(p_,b);stage.appendChild(tag);
+ return {n,g,head,mouth,arms,home,to:home.clone(),tag,bubble:p_,out:false,talk:0,laugh:0}});
+const now=()=>performance.now()/1000,wait=ms=>new Promise(r=>setTimeout(r,ms)),alive=()=>P.filter(p=>!p.out);
+let auto=false,busy=false,game=0,round=0,events=[],log=[],zoom=1,sound=false,disco=0,angle=0,drag=null,gap=0;
+const zoomBy=k=>zoom=Math.max(.5,Math.min(2,zoom*k));$('zi').onclick=()=>zoomBy(.83);$('zo').onclick=()=>zoomBy(1.2);
+const pts=new Map();
+stage.onpointerdown=e=>{if(e.target.tagName!=='BUTTON'){pts.set(e.pointerId,e);drag=e.clientX}};
+onpointermove=e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e);if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(gap&&d)zoomBy(gap/d);gap=d}else{angle=Math.max(-.7,Math.min(.7,angle-(e.clientX-drag)*.005));drag=e.clientX}};
+onpointerup=onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
+new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(stage);
+const v=new V();
+function frame(ms){const t=ms/1000,d=Math.min(22,Math.max(12,10.5/cam.aspect))*zoom;
+ cam.position.set(Math.sin(angle)*d,d*.6,Math.cos(angle)*d);cam.lookAt(0,1,-.8);
+ if(t<disco){hemi.color.setHSL(t*.8%1,.8,.6)}else hemi.color.set(0xfff0dd);
+ duck.position.y+=((duck.userData.on?0:8)-duck.position.y)*.05;
+ doors.forEach(o=>o.g.rotation.y+=(-o.open*1.7-o.g.rotation.y)*.08);
+ P.forEach((p,i)=>{const dx=p.to.x-p.g.position.x,dz=p.to.z-p.g.position.z,l=Math.hypot(dx,dz),walk=l>.06;
+  if(walk){const s=Math.min(l,.045);p.g.position.x+=dx/l*s;p.g.position.z+=dz/l*s;p.g.rotation.y=Math.atan2(dx,dz)}else p.g.rotation.y=p.out?1.57:0;
+  const talk=p.talk>t,lol=p.laugh>t;p.g.position.y=lol?Math.abs(Math.sin(t*14))*.3:walk?Math.abs(Math.sin(t*11))*.1:p.out?.5:0;
+  p.head.rotation.z=lol?Math.sin(t*20)*.3:Math.sin(t*1.3+i)*.05;p.mouth.scale.y=lol?1.6:talk?.4+Math.abs(Math.sin(t*15))*1.2:.4;
+  p.arms.forEach((a,j)=>a.rotation.z=(j?1:-1)*(lol?2.3:talk?.9+Math.sin(t*7+j)*.6:.15));
+  if(!talk)p.bubble.textContent='';
+  v.copy(p.g.position);v.y+=2.05;v.project(cam);const W=stage.clientWidth,H=stage.clientHeight,h=p.tag.offsetWidth/2;
+  p.tag.style.left=Math.max(h+4,Math.min(W-h-4,(v.x+1)/2*W))+'px';p.tag.style.top=Math.max(p.tag.offsetHeight+42,Math.min(H-4,(1-v.y)/2*H))+'px';p.tag.style.zIndex=talk?2:1});
+ R.render(S,cam);requestAnimationFrame(frame)}
+setInterval(()=>{const p=alive()[Math.random()*alive().length|0];if(p&&!busy)p.to=p.home.clone().add(new V(Math.random()-.5,0,Math.random()-.5))},900);
+const api=window.claude?window.claude.use('sample'):Promise.resolve(null);
+async function say(p,text){p.bubble.textContent=text;p.talk=now()+Math.max(3,text.length*.08);$('story').textContent=p.n+': '+text;log.push(p.n+': '+text);
+ if(sound&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';u.pitch=.6+P.indexOf(p)*.25;speechSynthesis.cancel();speechSynthesis.speak(u)}
+ await wait(Math.max(2600,text.length*75))}
+function status(t){$('hud').textContent=`${t} · ${alive().length} yarışmacı kaldı`}
+function eliminate(p){p.out=true;const n=P.filter(x=>x.out).length;p.to=new V(-4.35,0,-2.4+n*.95)}
+async function step(){
+ if(busy||alive().length<2)return;busy=true;const my=game,door=round%2===1,a=alive();
+ try{
+  const sample=await api;if(!sample)throw{code:'yapay zekâ bu görünümde yok; claude.ai’de hesabınla aç'};
+  status(door?'🚪 Doğru Kapı':'🤐 İlk Gülen Kaybeder');$('story').textContent='Karakterler hazırlanıyor…';
+  doors.forEach(o=>o.open=0);a.forEach(p=>p.to=p.home.clone());
+  const who=P.map((p,i)=>`${p.n} (${traits[i]}${p.out?', elendi, kenardan laf atabilir':''})`).join(', ');
+  const d=await sample.json(`Türkçe, komik ve doğal bir eleme oyunu. Tek oda. Karakterler: ${who}. Odadaki yeni olaylar: ${events.join('; ')||'yok'}. Son konuşmalar: ${log.slice(-8).join(' | ')}.
+${door?'Tur: DOĞRU KAPI. Üç kapı var (1 kırmızı, 2 sarı, 3 yeşil); biri tuzak, hangisi olduğunu kimse bilmiyor. Elenmemiş her karakter konuşsun (tartışsın, blöf yapsın) ve bir kapı seçsin. JSON: {"hamleler":[{"ad":"","soz":"en çok 16 kelime","kapi":1}]}':'Tur: İLK GÜLEN KAYBEDER. Elenmemiş karakterlerden ikisi ya da üçü sırayla diğerlerini güldürmeye çalışsın (espri, taklit, saçma hareket, odadaki olaylar). Sonunda elenmemişlerden biri dayanamayıp gülsün; huylara ve esprilere göre adil seç. JSON: {"hamleler":[{"ad":"","soz":"en çok 20 kelime"}],"gulen":"ad","tepki":"gülerken söylediği kısa söz"}'}
+Yalnızca JSON döndür.`,{cache:false});
+  if(my!==game)return;events=[];
+  const moves=(d.hamleler||[]).map(h=>({...h,p:P.find(p=>p.n===h.ad)})).filter(h=>h.p);
+  for(const h of moves){if(door&&!h.p.out){const i=Math.max(0,Math.min(2,(h.kapi|0)-1));h.i=i;h.p.to=new V(doors[i].x+(Math.random()-.5),0,-3.2+Math.random())}
+   else if(!h.p.out)h.p.to=new V(0,0,.8);
+   await say(h.p,String(h.soz));if(my!==game)return;if(!door&&!h.p.out)h.p.to=h.p.home.clone()}
+  let loser,msg;
+  if(door){const trap=Math.random()*3|0;a.forEach(p=>{if(!moves.some(h=>h.p===p&&h.i>=0)){const i=Math.random()*3|0;moves.push({p,i});p.to=new V(doors[i].x,0,-3)}});
+   await wait(1200);if(my!==game)return;doors.forEach(o=>o.open=1);const hit=moves.filter(h=>h.i===trap&&!h.p.out);loser=hit[Math.random()*hit.length|0]?.p;
+   msg=loser?`Tuzak ${trap+1}. kapıydı! ${loser.n} elendi.`:`Tuzak ${trap+1}. kapıydı. Kimse seçmemiş, herkes kurtuldu!`}
+  else{loser=a.find(p=>p.n===d.gulen)||a[Math.random()*a.length|0];loser.laugh=now()+4;await say(loser,String(d.tepki||'Ha ha ha!'));msg=`${loser.n} güldü ve elendi!`}
+  if(my!==game)return;if(loser)eliminate(loser);round++;log.push(msg);$('story').textContent=msg;status(door?'🚪 Sonuç':'🤐 Sonuç');
+  if(alive().length===1){const w=alive()[0];auto=false;w.to=new V(0,0,1);w.laugh=now()+30;disco=now()+30;$('story').textContent=`🏆 ${msg} Kazanan: ${w.n}!`;status('🏆 '+w.n+' kazandı')}
+ }catch(e){auto=false;$('story').textContent='Tur alınamadı ('+(e.code||e.message)+'). Biraz bekleyip ▶ ile dene.'}
+ finally{busy=false;if(auto)setTimeout(()=>auto&&step(),2500)}
+}
+setInterval(()=>$('play').textContent=auto?'⏸ Duraklat':'▶ Başlat',250);
+$('play').onclick=()=>{auto=!auto;if(auto){if(busy)return;step()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)auto=false});
+function happen(text){events.push(text);events=events.slice(-3);$('story').textContent=text+'!';if(/ördek/i.test(text))duck.userData.on=true;if(/muz/i.test(text))bananas.visible=true;if(/disko/i.test(text))disco=now()+12;if(!/ördek|muz|disko/i.test(text))wall.material.color.setHSL(Math.random(),.4,.5);alive().forEach(p=>p.g.position.y=.4)}
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>happen(b.dataset.e));
+$('add').onclick=()=>{const t=$('ev').value.trim();if(t){happen(t);$('ev').value=''}};
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Sesi kapat':'Ses aç';if(!sound&&window.speechSynthesis)speechSynthesis.cancel()};
+$('reset').onclick=()=>{game++;auto=false;round=0;events=[];log=[];disco=0;duck.userData.on=false;bananas.visible=false;doors.forEach(o=>o.open=0);P.forEach(p=>{p.out=false;p.talk=p.laugh=0;p.to=p.home.clone()});$('hud').textContent='6 yarışmacı';$('story').textContent='Yeni oyun hazır. ▶ Başlat’a bas.'};
+requestAnimationFrame(frame);
+</script></body></html>

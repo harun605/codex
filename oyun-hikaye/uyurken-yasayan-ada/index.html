@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Uyurken yaşayan ada</title>
+<meta name="claude:search" content="Kendi kendine yaşayan küçük bir ada simülasyonu. Gerçek bir dakika adada bir yıl sürer; sayfa kapalıyken de zaman işler ve açılınca geçen yılların tarihi okunur. İzleyen kişi yağmur, yıldırım, bereket gibi şeyler göndererek tarihe karışabilir. Yukarıdan görünen, geceleri ışıkları yanan resimli bir dünya; medeniyet ve tanrı oyunlarına benzer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze:ital,wght@0,400;0,600;0,700;1,400&display=swap&subset=latin-ext">
+<style>
+:root{color-scheme:dark;--deniz:#0c2a33;--koyu:#071c23;--kopuk:#eaf3ec;--sis:#a9c4c1;--safak:#ff9c86;--cizgi:#ffffff24;
+--ust:env(safe-area-inset-top,0px);--alt:env(safe-area-inset-bottom,0px);--sol:max(16px,env(safe-area-inset-left,0px));--sag:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--koyu);color:var(--kopuk);font:400 18px/1.4 Grenze,Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--safak);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#ada{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-4px}
+.golge{position:fixed;inset-inline:0;pointer-events:none}
+.golge.u{top:0;height:150px;background:linear-gradient(#071c23d9,#071c2300)}
+.golge.a{bottom:0;height:240px;background:linear-gradient(#071c2300,#071c23e6)}
+header{position:fixed;top:calc(var(--ust) + 12px);left:var(--sol);right:var(--sag);display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+header>*{pointer-events:auto}
+#yil{font-size:44px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+#nufus{color:var(--kopuk);margin-top:4px;white-space:nowrap}
+.arac{display:flex;gap:8px;align-items:flex-start}
+.arac button{width:44px;height:44px;border-radius:50%;background:#0c2a33cc;display:grid;place-items:center}
+.arac button[aria-pressed=true]{background:var(--safak);color:var(--koyu)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<canvas id="ada" tabindex="0" role="img" aria-label="Yukarıdan görünen ada. Sürükleyerek gez, iki parmakla yaklaş, bir köye dokununca bilgisi açılır."></canvas>
+<div class="golge u"></div><div class="golge a"></div>
+<header>
+  <div>
+    <h1 id="yil">Yıl 0</h1>
+    <p id="nufus">Ada uyanıyor</p>
+  </div>
+  <div class="arac">
+    <button id="ses" aria-pressed="false" aria-label="Deniz sesi"><svg class="i" viewBox="0 0 24 24"><path d="M2 8c2.500-2.500 4.500-2.500 7 0s4.500 2.500 7 0 4-2 6-.6M2 13c2.500-2.500 4.500-2.500 7 0s4.500 2.500 7 0 4-2 6-.6M2 18c2.500-2.500 4.500-2.500 7 0s4.500 2.500 7 0 4-2 6-.6"/></svg></button>
+    <button id="bastan" aria-label="Tarihi baştan izle"><svg class="i" viewBox="0 0 24 24"><path d="M4 5v5h5M4.600 10A8 8 0 1 1 4 13.500M12 8.500V13l3 2"/></svg></button>
+    <button id="tamada" aria-label="Bütün adayı göster"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</header>
+
+<style>
+#alt{position:fixed;left:0;right:0;bottom:0;padding:0 var(--sag) calc(var(--alt) + 10px) var(--sol);display:grid;gap:10px;max-width:720px;margin-inline:auto}
+#gucler{display:flex;justify-content:space-between;gap:6px}
+#gucler button{flex:1;min-height:62px;display:grid;justify-items:center;align-content:center;gap:2px;border-radius:14px;background:#0c2a33d9;font-size:15px;line-height:1.1}
+#gucler button[aria-pressed=true]{background:var(--safak);color:var(--koyu);font-weight:600}
+#gucler button:disabled{color:var(--sis);background:#0c2a3399;cursor:default}
+#ipucu{justify-self:center;font-size:17px;line-height:1.25;background:var(--kopuk);color:var(--koyu);border-radius:14px;padding:8px 14px}
+#ipucu:empty{visibility:hidden;padding:0}
+#haber{width:100%;min-height:64px;text-align:left;background:var(--deniz);border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+#haber span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+#haber b{color:var(--safak);font-weight:600;white-space:nowrap}
+</style>
+<div id="alt">
+  <p id="ipucu" role="status"></p>
+  <div id="gucler"></div>
+  <button id="haber" aria-haspopup="dialog"><span id="son">Ada kuruluyor</span><b>Defteri aç</b></button>
+</div>
+
+<style>
+.kart{position:fixed;left:var(--sol);right:var(--sag);bottom:calc(var(--alt) + 168px);max-width:440px;margin-inline:auto;background:var(--deniz);border-radius:18px;padding:16px 18px;box-shadow:0 12px 40px #03101599}
+.kart h2{font-size:28px;line-height:1.05;font-weight:700;padding-right:44px}
+.kart .kapat{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center}
+.kart p{margin-top:8px}
+#perde{position:fixed;inset:0;background:#071c2399}
+#donus{bottom:auto;top:50%;transform:translateY(-50%);max-height:86%;overflow-y:auto;padding:24px 22px 0;max-width:480px}
+#donus .ana{position:sticky;bottom:0;margin:18px 0 0;box-shadow:0 0 0 20px var(--deniz);clip-path:inset(-14px -20px -20px)}
+#donus::after{content:'';display:block;height:20px}
+#donus h2{font-size:38px;padding:0}
+#donus p{margin-top:12px;font-size:19px}
+#enler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--cizgi)}
+#enler dt{color:var(--sis);font-size:16px}#enler dd{margin:0;font-size:20px;font-weight:600;line-height:1.15}
+.ana{display:block;width:100%;min-height:50px;border-radius:14px;background:var(--safak);color:var(--koyu);font-weight:700;font-size:19px;margin-top:18px}
+#sarma{position:fixed;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;text-shadow:0 2px 18px #071c23}
+#sarma b{font-size:clamp(96px,30vw,190px);line-height:.9;font-weight:700;font-variant-numeric:tabular-nums}
+#sarma span{font-size:22px}
+#simdi{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--alt) + 90px);min-height:48px;padding:0 24px;border-radius:24px;background:var(--safak);color:var(--koyu);font-weight:700}
+</style>
+<section class="kart" id="koy" hidden aria-live="polite">
+  <button class="kapat" id="koykapat" aria-label="Kapat"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="koyad"></h2><p id="koybilgi"></p><p id="koyolay"></p>
+</section>
+<div id="sarma" hidden><b id="sarmayil">0</b><span id="sarmayazi">yıl geçiyor</span></div>
+<button id="simdi" hidden>Bugüne dön</button>
+<div id="perde" hidden></div>
+<section class="kart" id="donus" role="dialog" aria-labelledby="donusbas" hidden>
+  <h2 id="donusbas"></h2><div id="donusmetin"></div><dl id="enler"></dl>
+  <button class="ana" id="donuskapat">Adaya bak</button>
+</section>
+
+<style>
+#defter{position:fixed;inset:0;background:var(--deniz);display:grid;grid-template-rows:auto auto minmax(0,1fr);padding-top:var(--ust);z-index:5}
+#defter .bas{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px var(--sag) 6px var(--sol)}
+#defter h2{font-size:34px;line-height:1.05;font-weight:700}
+#defter .bas div{display:flex;gap:4px;align-items:center}
+#defter .bas button{min-width:44px;height:44px;display:grid;place-items:center}
+.sekme{display:flex;gap:8px;padding:4px var(--sag) 12px var(--sol);overflow-x:auto}
+.sekme button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--koyu)}
+.sekme button[aria-pressed=true]{background:var(--kopuk);color:var(--koyu);font-weight:600}
+#sayfa{overflow-y:auto;overscroll-behavior:contain;padding:0 var(--sag) calc(var(--alt) + 32px) var(--sol)}
+#sayfa>*{max-width:680px;margin-inline:auto}
+.kayit{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;width:100%;text-align:left;padding:14px 0;border-top:1px solid var(--cizgi);content-visibility:auto;contain-intrinsic-size:auto 92px}
+.kayit i{font-style:normal;font-size:26px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:var(--sis)}
+.kayit b{display:block;font-size:19px;line-height:1.2;font-weight:600}
+.kayit span{display:block;margin-top:3px}
+.kayit.cag{background:var(--koyu);border-radius:14px;border-top:0;padding:16px 12px;margin-block:10px}
+.kayit.cag i{color:var(--safak)}.kayit.cag b{font-size:23px}
+.halk{padding:16px 0;border-top:1px solid var(--cizgi)}
+.halk h3{font-size:25px;line-height:1.1}.halk p{margin-top:6px}
+.sayilar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:4px 0 20px;margin:0}
+.sayilar dd{margin:0;font-size:32px;font-weight:700;line-height:1}.sayilar dt{color:var(--sis);font-size:16px}
+.sayilar div{display:flex;flex-direction:column-reverse}
+</style>
+<section id="defter" role="dialog" aria-labelledby="defterbas" hidden>
+  <div class="bas"><h2 id="defterbas">Tarih defteri</h2><div>
+    <claude-share style="--claude-color:#eaf3ec;--claude-background:transparent"></claude-share>
+    <button id="defterkapat" aria-label="Defteri kapat"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+  <div class="sekme" id="sekme">
+    <button data-s="cag" aria-pressed="false">Çağ açanlar</button><button data-s="hepsi" aria-pressed="true">Hepsi</button><button data-s="halk" aria-pressed="false">Halklar</button>
+  </div>
+  <div id="sayfa" tabindex="0"></div>
+</section>
+
+<script src="motor.js"></script>
+<script src="goruntu.js"></script>
+<script>
+{
+/* ---- ayarlar ---- */
+const TOHUM = 2, EPOCH = Date.parse('2026-12-24T01:30:00+03:00'), TICK = 15000, SURUM = 'ada1';
+const DOLUM = 4; // müdahale arası bekleme, tick
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const sayi = n => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+$)/g, '.');
+const MEVSIM = ['ilkbahar', 'yaz', 'güz', 'kış'];
+const SEVIYE = ['Kamp', 'Köy', 'Kasaba', 'Şehir', 'Büyük şehir'];
+const HAL = { salgin: 'Salgın var, kepenkler kapalı.', yangin: 'Yangınla uğraşıyorlar.', kitlik: 'Ambar boş, herkes gergin.', senlik: 'Şenlik var.', terk: 'Terk edilmiş.' };
+const az = matchMedia('(prefers-reduced-motion:reduce)');
+const kutu = {
+  al(k) { try { return JSON.parse(localStorage.getItem(SURUM + k)); } catch { return null; } },
+  koy(k, v) { try { localStorage.setItem(SURUM + k, JSON.stringify(v)); } catch {} }
+};
+const simdiF = () => Math.max(0, (Date.now() - EPOCH) / TICK);
+const simdi = () => Math.floor(simdiF());
+
+/* ---- dünya ---- */
+const harita = Motor.harita(TOHUM);
+let mud = kutu.al('mud') || [], mudTick = new Map();
+function mudKur() {
+  mud.sort((a, b) => a.tick - b.tick || (a.id < b.id ? -1 : 1));
+  mudTick = new Map();
+  for (const m of mud) (mudTick.get(m.tick) || mudTick.set(m.tick, []).get(m.tick)).push({ tur: m.tur, x: m.x, y: m.y });
+}
+mudKur();
+const iz = t => mud.filter(m => m.tick < t).map(m => m.id).join();
+const adim = w => Motor.adim(w, mudTick.get(w.tick) || []);
+function basla() {
+  const k = kutu.al('dunya');
+  return k && k.d && k.d.tick <= simdi() && k.iz === iz(k.d.tick) ? k.d : Motor.yarat(TOHUM);
+}
+let d = basla(), gosterilen = d;
+const kaydet = () => { if (mod === 'canli') kutu.koy('dunya', { d, iz: iz(d.tick) }); kutu.koy('gor', d.tick); };
+
+/* ---- görüntü ---- */
+const tuval = $('ada'), g = Goruntu.kur(tuval, harita, TOHUM);
+new ResizeObserver(() => { g.pay = { ust: 96, alt: 190 }; g.boyut(); }).observe(tuval);
+
+/* ---- döngü ---- */
+let mod = 'sarma', sarma = null, tekrar = null, sonCizim = 0, sonOlay = 0;
+function sarmaBaslat(bas, hedef, bitince) {
+  sarma = { bas, hedef, t0: 0, sure: az.matches ? 400 : Math.min(9000, 1500 + (hedef - bas) * 6), bitince };
+  mod = 'sarma';
+}
+function kare(ms) {
+  requestAnimationFrame(kare);
+  if (document.hidden || ms - sonCizim < 30) return;
+  sonCizim = ms;
+  const an = new Date(), saat = an.getHours() + an.getMinutes() / 60 + an.getSeconds() / 3600;
+  let oran = 0;
+  if (mod === 'sarma') {
+    const s = sarma, son = performance.now() + 24;
+    if (d.tick < s.bas) { while (d.tick < s.bas && performance.now() < son) adim(d); yazSarma(d.yil, 'yıl okunuyor'); }
+    else {
+      s.t0 ||= ms;
+      const p = Math.min(1, (ms - s.t0) / s.sure), e = p < .5 ? 2 * p * p : 1 - 2 * (1 - p) ** 2;
+      let h = s.bas + (s.hedef - s.bas) * e;
+      h = p < 1 ? Math.max(s.bas, Math.floor((h - s.hedef) / 4) * 4 + s.hedef) : simdi();
+      while (d.tick < h && performance.now() < son) adim(d);
+      yazSarma(d.yil, 'yıl geçiyor');
+      if (p >= 1 && d.tick >= simdi()) { mod = 'canli'; $('sarma').hidden = true; panel(true); kaydet(); s.bitince?.(); }
+    }
+  } else if (mod === 'canli') {
+    const f = simdiF(), h = Math.floor(f);
+    if (h - d.tick > 40) { ayrilikDonusu(); return; }
+    while (d.tick < h) { adim(d); if (d.tick % 40 === 0) kaydet(); }
+    oran = f - h;
+  } else if (mod === 'tekrar') {
+    const r = tekrar, hedef = Math.floor((ms - (r.t0 ||= ms)) / 1000 * r.hiz / 4) * 4 + 1;
+    const son = performance.now() + 20;
+    while (r.d.tick < hedef && r.d.tick < d.tick && performance.now() < son) adim(r.d);
+    if (r.d.tick >= d.tick || r.d.tick >= simdi()) { tekrarBitir(); return; }
+    
+  }
+  gosterilen = mod === 'tekrar' ? tekrar.d : d;
+  g.ciz(gosterilen, { ms, tickOran: oran, saat, azHareket: az.matches });
+  yaz();
+}
+function yazSarma(y, m) { $('sarma').hidden = false; $('sarmayil').textContent = y; $('sarmayazi').textContent = m; }
+let ozY = '';
+function yaz() {
+  const w = gosterilen, a = 'Yıl ' + w.yil + '|' + w.mevsim + '|' + w.nufus;
+  if (a !== ozY) {
+    ozY = a;
+    $('yil').textContent = 'Yıl ' + sayi(w.yil);
+    const k = w.koyler.filter(k => k.hal !== 'terk').length;
+    $('nufus').textContent = MEVSIM[w.mevsim][0].toLocaleUpperCase('tr') + MEVSIM[w.mevsim].slice(1) + ', ' + sayi(w.nufus) + ' kişi, ' + k + ' köy';
+  }
+  const n = w.olaylar.length, e = w.olaylar[n - 1];
+  if (e && e.id !== sonOlay) {
+    // aynı anda birkaç şey olduysa en önemlisi, senin yaptığın her şeyden önce
+    let o = e; for (let i = n - 2; i >= 0 && w.olaylar[i].tick === e.tick; i--) { const a = w.olaylar[i]; if ((a.tur === 'mudahale') * 9 + a.onem > (o.tur === 'mudahale') * 9 + o.onem) o = a; }
+    sonOlay = e.id; $('son').textContent = o.metin; if (!$('defter').hidden && sek !== 'halk' && mod === 'canli' && $('sayfa').scrollTop < 40) defterCiz(); }
+  gucDurum();
+}
+function panel(ac) { $('alt').hidden = !ac; }
+
+/* ---- dönüş kartı ---- */
+function donusKarti(bas) {
+  const o = Motor.ozet(d, bas, d.tick);
+  if (!o) return;
+  $('donusbas').textContent = o.baslik;
+  $('donusmetin').innerHTML = o.cumleler.slice(0, 4).map(c => '<p>' + esc(c) + '</p>').join('');
+  $('enler').innerHTML = (o.enler || []).slice(0, 2).map(e => '<div><dt>' + esc(e.ad) + '</dt><dd>' + esc(e.deger) + '</dd></div>').join('');
+  $('donus').hidden = $('perde').hidden = false; $('donuskapat').focus({ preventScroll: true });
+}
+function ayrilikDonusu() {
+  const bas = d.tick; panel(false); $('koy').hidden = true;
+  sarmaBaslat(bas, simdi(), () => { if (d.tick - bas > 60) donusKarti(bas); });
+}
+$('donuskapat').onclick = () => { $('donus').hidden = $('perde').hidden = true; };
+
+/* ---- güçler ---- */
+const IKON = {
+  yagmur: 'M7 14a4 4 0 0 1 .4-8 5 5 0 0 1 9.500 1.200A3.500 3.500 0 0 1 17 14M8 17l-1 3M12 17l-1 3M16 17l-1 3',
+  yildirim: 'M13 3L6 13h5l-1 8 7-11h-5z',
+  bereket: 'M12 21V9M12 13c-4 0-6-2-6-6 4 0 6 2 6 6zM12 10c0-4 2-6 6-6 0 4-2 6-6 6z',
+  fisilti: 'M4 9c3-3 6-3 8 0s5 3 8 0M6 14c2-2 4-2 6 0s4 2 6 0M9 19c1-1 2-1 3 0s2 1 3 0',
+  kaya: 'M9 20l-4-4 1-5 5-2 5 2 1 5-3 4zM17 3l-3 4M21 5l-3 3M13 2l-1 3'
+};
+let secili = null, ipucuSil = 0;
+$('gucler').innerHTML = Motor.MUDAHALELER.map(m => '<button data-t="' + m.tur + '" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="' + (IKON[m.tur] || '') + '"/></svg>' + esc(m.ad) + '</button>').join('');
+const sonMud = () => mud.length ? mud[mud.length - 1].tick : -99;
+let ozG = '';
+function gucDurum() {
+  const kalan = Math.max(0, sonMud() + DOLUM - d.tick), a = kalan + '|' + secili + '|' + mod;
+  if (a === ozG) return; ozG = a;
+  for (const b of $('gucler').children) { b.disabled = kalan > 0 || mod !== 'canli'; b.setAttribute('aria-pressed', b.dataset.t === secili); }
+}
+$('gucler').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  secili = secili === b.dataset.t ? null : b.dataset.t; $('koy').hidden = true;
+  const m = Motor.MUDAHALELER.find(m => m.tur === secili);
+  $('ipucu').textContent = m ? m.aciklama + ' Adada bir yere dokun.' : '';
+};
+function uygula(x, y) {
+  const m = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), tick: d.tick, tur: secili, x: Math.round(x), y: Math.round(y) };
+  g.efekt(m.tur, m.x, m.y); secili = null;
+  mud.push(m); mudKur(); kutu.koy('mud', mud);
+  $('ipucu').textContent = 'Gördüler. Gücün bir yılda toplanır, sonucu yıllar sonra çıkar.';
+  clearTimeout(ipucuSil); ipucuSil = setTimeout(() => { if (!secili) $('ipucu').textContent = ''; }, 6000);
+  depo?.doc('mudahaleler/' + m.id).set({ tick: m.tick, tur: m.tur, x: m.x, y: m.y }).catch(() => {});
+}
+
+/* ---- müdahaleleri cihazlar arasında tut ---- */
+let depo = null;
+(async () => {
+  try {
+    depo = await window.claude?.use?.('db'); if (!depo) return;
+    const s = await depo.collection('mudahaleler').get(), var_ = new Set(mud.map(m => m.id)), turler = new Set(Motor.MUDAHALELER.map(m => m.tur));
+    const yeni = s.docs.map(x => ({ id: String(x.id), ...x.data() })).filter(m => !var_.has(m.id) && turler.has(m.tur) && [m.tick, m.x, m.y].every(Number.isInteger) && m.tick >= 0 && m.x >= 0 && m.y >= 0 && m.x < harita.W && m.y < harita.H);
+    if (!s.metadata?.fromCache) { const uzak = new Set(s.docs.map(x => String(x.id))); for (const m of mud) if (!uzak.has(m.id)) depo.doc('mudahaleler/' + m.id).set({ tick: m.tick, tur: m.tur, x: m.x, y: m.y }).catch(() => {}); }
+    if (!yeni.length) return;
+    mud.push(...yeni); mudKur(); kutu.koy('mud', mud);
+    if (Math.min(...yeni.map(m => m.tick)) < d.tick) { const gor = sarma ? sarma.bas : d.tick; d = Motor.yarat(TOHUM); const b = sarma?.bitince; sarmaBaslat(Math.min(gor, simdi()), simdi(), b); }
+  } catch {}
+})();
+
+/* ---- dokunma ---- */
+const p = new Map(); let hareket = 0, bas0 = 0, ara = 0;
+const yer = e => { const r = tuval.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+tuval.onpointerdown = e => { try { tuval.setPointerCapture(e.pointerId); } catch {} p.set(e.pointerId, yer(e)); if (p.size === 1) { hareket = 0; bas0 = e.timeStamp; } else { hareket = 99; ara = 0; } };
+tuval.onpointermove = e => {
+  const o = p.get(e.pointerId); if (!o) return;
+  const n = yer(e); p.set(e.pointerId, n);
+  if (p.size === 1) { hareket += Math.hypot(n.x - o.x, n.y - o.y); if (hareket > 8) g.surukle(n.x - o.x, n.y - o.y); }
+  else if (p.size === 2) {
+    const [a, b] = [...p.values()], u = Math.hypot(a.x - b.x, a.y - b.y);
+    if (ara) g.yakinlas(u / ara, (a.x + b.x) / 2, (a.y + b.y) / 2);
+    ara = u; g.surukle((n.x - o.x) / 2, (n.y - o.y) / 2);
+  }
+};
+const birak = e => { const vardi = p.delete(e.pointerId); ara = 0; if (vardi && e.type === 'pointerup' && !p.size && hareket < 8 && e.timeStamp - bas0 < 600) dokun(yer(e)); };
+tuval.onpointerup = birak; tuval.onpointercancel = birak;
+tuval.addEventListener('wheel', e => { e.preventDefault(); const y = yer(e); g.yakinlas(Math.exp(-e.deltaY / 500), y.x, y.y); }, { passive: false });
+tuval.onkeydown = e => {
+  const k = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key], r = tuval.getBoundingClientRect();
+  if (k) g.surukle(...k); else if (e.key === '+' || e.key === '=') g.yakinlas(1.3, r.width / 2, r.height / 2); else if (e.key === '-') g.yakinlas(1 / 1.3, r.width / 2, r.height / 2); else return;
+  e.preventDefault();
+};
+function dokun(n) {
+  if (mod !== 'canli') return;
+  if (secili) { const k = g.kareye(n.x, n.y); if (k.x >= 0 && k.y >= 0 && k.x < harita.W && k.y < harita.H) uygula(Math.min(harita.W - 1, k.x), Math.min(harita.H - 1, k.y)); return; }
+  const id = g.koyBul(n.x, n.y); if (id == null) { $('koy').hidden = true; return; }
+  const k = d.koyler.find(k => k.id === id), h = k && d.halklar.find(h => h.id === k.halk); if (!k) return;
+  $('koyad').textContent = k.ad;
+  $('koybilgi').textContent = k.hal === 'terk' ? k.kurulus + ' yılında kuruldu, sonra terk edildi. Geriye duvarlar ve rüzgâr kaldı.' : SEVIYE[k.seviye] + ', ' + sayi(k.nufus) + ' kişi. ' + k.kurulus + ' yılında kuruldu.' + (h ? ' ' + h.ad + ' halkından. Başlarında ' + (h.onder.lakap ? h.onder.lakap + ' ' : '') + h.onder.ad + ' var.' : '') + (HAL[k.hal] ? ' ' + HAL[k.hal] : '');
+  const o = [...d.olaylar].reverse().find(o => Math.hypot(o.x - k.x, o.y - k.y) < 5 && o.onem > 1);
+  $('koyolay').textContent = o ? 'Yıl ' + o.yil + ': ' + o.metin : '';
+  $('koy').hidden = false; g.git(k.x, k.y, Math.max(g.kamera.z, 3.5));
+}
+$('koykapat').onclick = () => $('koy').hidden = true;
+$('tamada').onclick = () => { g.git(harita.W / 2, harita.H / 2, 1); $('koy').hidden = true; };
+
+/* ---- baştan izle ---- */
+$('bastan').onclick = () => {
+  if (mod !== 'canli') return;
+  tekrar = { d: Motor.yarat(TOHUM), hiz: Math.max(4, d.tick / 60), t0: 0 }; mod = 'tekrar'; sonOlay = 0; secili = null;
+  $('gucler').hidden = true; $('ipucu').hidden = true; $('koy').hidden = true; $('simdi').hidden = false; $('haber').style.pointerEvents = 'none';
+  g.git(harita.W / 2, harita.H / 2, 1);
+};
+function tekrarBitir() { tekrar = null; mod = 'canli'; sonOlay = 0; $('gucler').hidden = false; $('ipucu').hidden = false; $('simdi').hidden = true; $('haber').style.pointerEvents = ''; }
+$('simdi').onclick = tekrarBitir;
+
+/* ---- defter ---- */
+let sek = 'hepsi';
+function defterCiz() {
+  if (sek === 'halk') {
+    const s = d.sayac;
+    $('sayfa').innerHTML = '<dl class="sayilar">' + [['Doğan', s.dogan], ['Ölen', s.olen], ['Savaş', s.savas], ['İcat', s.icat], ['Önder', s.onder], ['Senin işin', s.mudahale]].map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + sayi(b) + '</dd></div>').join('') + '</dl>' +
+      d.halklar.filter(h => h.canli).map(h => {
+        const k = d.koyler.filter(k => k.halk === h.id && k.hal !== 'terk'), n = k.reduce((a, k) => a + k.nufus, 0), sv = d.savaslar.find(v => v.a === h.id || v.b === h.id);
+        return '<div class="halk"><h3>' + esc(h.ad) + '</h3><p>' + sayi(n) + ' kişi. ' + esc(k.map(k => k.ad).join(', ')) + '.</p><p>Başlarında ' + (h.onder.lakap ? esc(h.onder.lakap) + ' ' : '') + esc(h.onder.ad) + ', ' + h.onder.bas + ' yılından beri. İnandıkları: ' + esc(h.inanc || 'henüz karar vermediler') + '.</p>' + (sv ? '<p>Sürüyor: ' + esc(sv.ad) + '.</p>' : '') + (h.icatlar.length ? '<p>Bildikleri: ' + esc(h.icatlar.join(', ')) + '.</p>' : '') + '</div>';
+      }).join('');
+    return;
+  }
+  const l = d.olaylar.filter(o => o.onem >= (sek === 'cag' ? 3 : 2)).reverse();
+  $('sayfa').innerHTML = l.length ? l.map(o => '<button class="kayit' + (o.onem > 2 ? ' cag' : '') + '" data-x="' + +o.x + '" data-y="' + +o.y + '"><i>' + +o.yil + '</i><div><b>' + esc(o.baslik) + '</b><span>' + esc(o.metin) + '</span></div></button>').join('') : '<p>Henüz yazılacak bir şey olmadı. Birkaç dakika ver.</p>';
+}
+function defterAc(ac) { $('defter').hidden = !ac; if (ac) { defterCiz(); $('sayfa').scrollTop = 0; $('defterkapat').focus({ preventScroll: true }); } else $('haber').focus({ preventScroll: true }); }
+$('haber').onclick = () => { if (mod === 'canli') defterAc(true); };
+$('defterkapat').onclick = () => defterAc(false);
+$('sekme').onclick = e => { const b = e.target.closest('button'); if (!b) return; sek = b.dataset.s; for (const c of $('sekme').children) c.setAttribute('aria-pressed', c === b); defterCiz(); $('sayfa').scrollTop = 0; };
+$('sayfa').onclick = e => { const b = e.target.closest('.kayit'); if (!b) return; defterAc(false); g.git(+b.dataset.x, +b.dataset.y, 4); };
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('defter').hidden) defterAc(false); else { $('donus').hidden = $('perde').hidden = true; $('koy').hidden = true; } } });
+
+/* ---- deniz sesi ---- */
+let ses = null;
+$('ses').onclick = async () => {
+  try {
+    if (!ses) {
+      const c = new (window.AudioContext || window.webkitAudioContext)(), n = c.sampleRate * 8, b = c.createBuffer(1, n, c.sampleRate), v = b.getChannelData(0);
+      let s = 0; for (let i = 0; i < n; i++) { s = (s + .02 * (Math.random() * 2 - 1)) / 1.02; v[i] = s * 3.2; }
+      for (let i = 0; i < 4000; i++) { const k = i / 4000; v[i] = v[i] * k + v[n - 4000 + i] * (1 - k); }
+      const kay = c.createBufferSource(); kay.buffer = b; kay.loop = true; kay.loopEnd = (n - 4000) / c.sampleRate;
+      const suz = c.createBiquadFilter(); suz.type = 'lowpass'; suz.frequency.value = 650;
+      const dalga = c.createGain(); dalga.gain.value = .5; const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = .11; lg.gain.value = .34; lfo.connect(lg).connect(dalga.gain);
+      const ana = c.createGain(); ana.gain.value = .55; kay.connect(suz).connect(dalga).connect(ana).connect(c.destination); kay.start(); lfo.start(); ses = c;
+    } else if (ses.state === 'running') { await ses.suspend(); $('ses').setAttribute('aria-pressed', false); return; }
+    await ses.resume(); $('ses').setAttribute('aria-pressed', true);
+  } catch {}
+};
+
+/* ---- başlangıç ---- */
+document.addEventListener('visibilitychange', () => { if (document.hidden) kaydet(); });
+addEventListener('pagehide', kaydet);
+const gor = Math.min(kutu.al('gor') ?? 0, simdi());
+panel(false);
+sarmaBaslat(Math.max(gor, d.tick <= gor ? gor : 0), simdi(), () => { if (d.tick - gor > 60) donusKarti(gor); });
+requestAnimationFrame(kare);
+}
+</script>
+</body>
+</html>

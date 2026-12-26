@@ -1,0 +1,73 @@
+partdown 2
+part "Punta tutucu gövdesi" {
+  // rough: Üreticinin çelik kalitesi bilinmiyor; takım tutucularda yaygın olan 42CrMo4 alındı.
+  material "42CrMo4" (density: 0.00785 g/mm3)
+  color "#cdc8b6"
+  made by machine then drill then thread then grind
+  or made by mill then drill then thread, material "1018 steel", warning "Yumuşak çelik; vida dişleri ve delik çabuk aşınır."
+
+  param shank_h: length = 25 in 16..40 "Sap yüksekliği"
+  param shank_w: length = 25 in 25..40 "Sap genişliği"
+  // why: Boy, delik yeri ve vida aralığı kullanıcının verdiği ölçülerdir.
+  param total: length = 125 in 90..200 "Toplam boy"
+  param drill_d: length = 8 in 5..10 "Punta matkabı deliği"
+  param to_front: length = 10 in 8..14 "Delik ekseni, ön yüzden"
+  param to_bottom: length = 8 in 7..12 "Delik ekseni, kafanın altından"
+  param nose_r: length = 9 in 8..12 "Uç yarıçapı"
+  param slope: angle = 50 in 40..60 "Ön eğim"
+  param rise: angle = 30 in 20..45 "Alt eğim"
+  param slope_r: length = 5 in 2..10 "Üst köşe yarıçapı"
+  param heel_r: length = 8 in 3..15 "Alt kavis yarıçapı"
+  param screw_gap: length = 11 in 10..13 "Setskur aralığı"
+  param pocket_w: length = 8 in 7..9 "Setskur cebi genişliği"
+  param pocket_z: length = 10 in 8..12 "Cep tabanı, matkap ekseninden"
+  param edge_break: length = 0.3 in 0.1..1 "Kenar kırma"
+
+  // Orijin matkap eksenidir: sapın alt yüzüyle aynı hizada, üst yüzden 25 mm aşağıda.
+  let x_end = total - to_front
+  let nose = [nose_r - to_front, nose_r - to_bottom]
+  let nose_top = [nose[0] - nose_r * sin(slope), nose[1] + nose_r * cos(slope)]
+  let x_corner = nose_top[0] + (shank_h - nose_top[1]) / tan(slope)
+  let t = slope_r * tan(slope / 2)
+  let nose_low = [nose[0] + nose_r * sin(rise), nose[1] - nose_r * cos(rise)]
+  let heel_z = -heel_r * (1 - cos(rise))
+  let x_heel = nose_low[0] + (heel_z - nose_low[1]) / tan(rise) + heel_r * sin(rise)
+
+  // Yan görünüş: kare sap, eğik ön yüz ve yuvarlak uç tek parça.
+  sketch side_view on xz {
+    outline = path([x_end, 0],
+      line([x_heel, 0]),
+      arc([x_heel - heel_r * sin(rise), heel_z], center: [x_heel, -heel_r], way: ccw),
+      line(nose_low),
+      arc(nose_top, center: nose, way: cw),
+      line([x_corner - t * cos(slope), shank_h - t * sin(slope)]),
+      arc([x_corner + t, shank_h], center: [x_corner + t, shank_h - slope_r], way: cw),
+      line([x_end, shank_h]))
+  }
+  body = extrude(side_view, shank_w, both: true)
+
+  // Elle tutulan keskin kenarları kırar.
+  broken_edges = chamfer(edges(body.start) + edges(body.end), edge_break)
+
+  // Punta matkabının oturduğu boydan boya delik.
+  sketch bore_plan on xz { bore = circle(d: drill_d) }
+  drill_bore = cut(bore_plan)
+  tolerance bore_fit = size(drill_bore.walls, fit: "H7")
+
+  // Setskurların oturduğu düz tabanlı, öne açık cepler.
+  sketch pocket_plan on xy(shank_h + 5) {
+    pocket = slot(from: [0, 0], to: [-20, 0], width: pocket_w)
+    pockets = repeat(pocket, at: [[0, -screw_gap / 2], [0, screw_gap / 2]])
+  }
+  screw_pockets = cut(pocket_plan, depth: shank_h + 5 - pocket_z)
+
+  // Matkabı sıkan M6 setskurların dişli delikleri; matkap deliğine açılır.
+  taps = hole(screw_pockets.floor, at: [[0, -screw_gap / 2], [0, screw_gap / 2]], thread: "M6", depth: pocket_z)
+
+  // Ürün boyunu gösteren sığ işaret.
+  sketch mark_plan on body.front { words = text("2525 CNC PUNTA 3.15x8", height: 4, stroke: 0.4, at: [58, 9], align: center) }
+  size_mark = cut(mark_plan, depth: 0.2)
+
+  frame seats = axis(taps, at: screw_pockets.floor)
+  frame bore_mid = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

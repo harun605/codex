@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kanat</title>
+<style>
+:root{--bg:#f3efe6;--fg:#2b3a35;--muted:#6b7a74;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15201d;--fg:#e8efe9;--muted:#8fa39b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15201d;--fg:#e8efe9;--muted:#8fa39b;color-scheme:dark}
+html,body{height:100%;margin:0}
+*,*::before,*::after{box-sizing:inherit}
+body{background:var(--bg);color:var(--fg);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+h1{font-size:18px;margin:0;letter-spacing:.02em}
+p{margin:0;font-size:13px;color:var(--muted)}
+canvas{display:block;border-radius:14px;touch-action:none;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Kanat</h1>
+<canvas id="c" aria-label="Kanat oyunu. Zıplamak için dokun veya boşluk tuşuna bas."></canvas>
+<p>Dokun, tıkla veya boşluk tuşuna bas</p>
+<script>
+(function(){
+var W=360,H=600,GROUND=70,cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var dpr=Math.min(window.devicePixelRatio||1,2);
+function fit(){
+  var s=Math.min(window.innerWidth-24,(window.innerHeight-90)*W/H);
+  s=Math.max(200,Math.min(s,480));
+  cv.style.width=s+'px';cv.style.height=(s*H/W)+'px';
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize',fit);fit();
+
+var best=0;
+try{best=parseInt(localStorage.getItem('kanat-best'),10)||0}catch(e){}
+
+var G=1500,FLAP=-460,SPEED=150,GAP=150,PW=54,SPACING=200;
+var state='ready',bird,pipes,score,t=0,groundX=0,overAt=0;
+var clouds=[{x:40,y:90,s:1},{x:220,y:150,s:.8},{x:320,y:60,s:.6}];
+
+function reset(){
+  bird={x:90,y:H/2-GROUND/2,v:0,r:14,rot:0};
+  pipes=[];score=0;
+  for(var i=0;i<3;i++)addPipe(W+120+i*SPACING);
+}
+function addPipe(x){
+  var min=70,max=H-GROUND-GAP-70;
+  pipes.push({x:x,top:min+Math.random()*(max-min),passed:false});
+}
+function flap(){
+  if(state==='ready'){state='play';bird.v=FLAP;}
+  else if(state==='play'){bird.v=FLAP;}
+  else if(state==='over'&&performance.now()-overAt>450){reset();state='ready';}
+}
+cv.addEventListener('pointerdown',function(e){e.preventDefault();flap();});
+window.addEventListener('keydown',function(e){
+  if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();flap();}
+});
+
+function die(){
+  state='over';overAt=performance.now();
+  if(score>best){best=score;try{localStorage.setItem('kanat-best',String(best))}catch(e){}}
+}
+function hitPipe(p){
+  var cx=bird.x,cy=bird.y,r=bird.r-2;
+  function box(rx,ry,rw,rh){
+    var nx=Math.max(rx,Math.min(cx,rx+rw)),ny=Math.max(ry,Math.min(cy,ry+rh));
+    var dx=cx-nx,dy=cy-ny;return dx*dx+dy*dy<r*r;
+  }
+  return box(p.x,0,PW,p.top)||box(p.x,p.top+GAP,PW,H);
+}
+function update(dt){
+  t+=dt;
+  if(state!=='over')groundX=(groundX+SPEED*dt)%24;
+  clouds.forEach(function(c){c.x-=8*dt*c.s;if(c.x<-60)c.x=W+60;});
+  if(state==='ready'){bird.y=H/2-GROUND/2+Math.sin(t*4)*8;bird.rot=0;return;}
+  bird.v+=G*dt;bird.y+=bird.v*dt;
+  bird.rot=Math.max(-.45,Math.min(1.2,bird.v/600));
+  if(state==='over'){return;}
+  pipes.forEach(function(p){
+    p.x-=SPEED*dt;
+    if(!p.passed&&p.x+PW<bird.x-bird.r){p.passed=true;score++;}
+    if(hitPipe(p))die();
+  });
+  if(pipes[0].x<-PW){pipes.shift();addPipe(pipes[pipes.length-1].x+SPACING);}
+  if(bird.y+bird.r>H-GROUND){bird.y=H-GROUND-bird.r;die();}
+  if(bird.y-bird.r<0){bird.y=bird.r;bird.v=0;}
+}
+if(false){}
+function updateOver(dt){
+  if(state==='over'&&bird.y+bird.r<H-GROUND){bird.v+=G*dt;bird.y+=bird.v*dt;if(bird.y+bird.r>H-GROUND)bird.y=H-GROUND-bird.r;}
+}
+
+function pipeShape(x,y,h,isTop){
+  ctx.fillStyle='#2f7d6b';ctx.fillRect(x+4,y,PW-8,h);
+  ctx.fillStyle='#5fb39b';ctx.fillRect(x+8,y,6,h);
+  var capY=isTop?y+h-22:y;
+  ctx.fillStyle='#2f7d6b';ctx.fillRect(x,capY,PW,22);
+  ctx.fillStyle='#5fb39b';ctx.fillRect(x+4,capY,6,22);
+  ctx.strokeStyle='#1f5648';ctx.lineWidth=2;ctx.strokeRect(x+1,capY+1,PW-2,20);
+}
+function draw(){
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#bfe3e0');g.addColorStop(1,'#f6d9a8');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,.75)';
+  clouds.forEach(function(c){
+    ctx.beginPath();ctx.arc(c.x,c.y,18*c.s,0,7);ctx.arc(c.x+18*c.s,c.y+4,14*c.s,0,7);ctx.arc(c.x-18*c.s,c.y+5,12*c.s,0,7);ctx.fill();
+  });
+  pipes.forEach(function(p){
+    pipeShape(p.x,0,p.top,true);
+    pipeShape(p.x,p.top+GAP,H-GROUND-(p.top+GAP),false);
+  });
+  ctx.fillStyle='#3b5249';ctx.fillRect(0,H-GROUND,W,GROUND);
+  ctx.fillStyle='#4e6b5f';
+  for(var x=-24;x<W+24;x+=24)ctx.fillRect(x-groundX,H-GROUND,12,10);
+  ctx.fillStyle='#2a3b34';ctx.fillRect(0,H-GROUND,W,3);
+
+  ctx.save();ctx.translate(bird.x,bird.y);ctx.rotate(bird.rot);
+  ctx.fillStyle='#f28c3a';ctx.beginPath();ctx.arc(0,0,bird.r,0,7);ctx.fill();
+  ctx.fillStyle='#e0702a';
+  var fl=Math.sin(t*(state==='play'?22:8))*6;
+  ctx.beginPath();ctx.ellipse(-4,3,8,5+fl*.3,-.3,0,7);ctx.fill();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(6,-4,5,0,7);ctx.fill();
+  ctx.fillStyle='#222';ctx.beginPath();ctx.arc(8,-4,2.2,0,7);ctx.fill();
+  ctx.fillStyle='#f6c744';ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(22,3);ctx.lineTo(12,7);ctx.closePath();ctx.fill();
+  ctx.restore();
+
+  ctx.textAlign='center';
+  if(state!=='ready'){
+    ctx.font='bold 48px "Trebuchet MS",sans-serif';
+    ctx.lineWidth=6;ctx.strokeStyle='#1f3a33';ctx.fillStyle='#fff';
+    ctx.strokeText(score,W/2,80);ctx.fillText(score,W/2,80);
+  }
+  if(state==='ready'){
+    ctx.font='bold 22px "Trebuchet MS",sans-serif';ctx.fillStyle='#1f3a33';
+    ctx.fillText('Başlamak için dokun',W/2,H/2-90);
+    if(best>0){ctx.font='16px "Trebuchet MS",sans-serif';ctx.fillText('En iyi: '+best,W/2,H/2-64);}
+  }
+  if(state==='over'){
+    ctx.fillStyle='rgba(31,58,51,.88)';
+    ctx.beginPath();ctx.roundRect?ctx.roundRect(60,190,240,150,14):ctx.rect(60,190,240,150);ctx.fill();
+    ctx.fillStyle='#fff';ctx.font='bold 24px "Trebuchet MS",sans-serif';
+    ctx.fillText('Oyun bitti',W/2,228);
+    ctx.font='18px "Trebuchet MS",sans-serif';
+    ctx.fillText('Skor: '+score+'   En iyi: '+best,W/2,264);
+    ctx.fillStyle='#f6c744';ctx.font='16px "Trebuchet MS",sans-serif';
+    ctx.fillText('Tekrar oynamak için dokun',W/2,310);
+  }
+}
+
+reset();
+var last=performance.now();
+function loop(now){
+  var dt=Math.min((now-last)/1000,.033);last=now;
+  update(dt);updateOver(dt);draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

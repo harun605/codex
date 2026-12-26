@@ -1,0 +1,20 @@
+globalThis.DEF={
+tools:[
+{no:1,kind:'odr',holder:'PCLNR 2525M12',insert:'CNMG 120408',R:.8,th:5,on:true},
+{no:2,kind:'odf',holder:'MVJNR 2525M16',insert:'VNMG 160404',R:.4,th:52,on:true},
+{no:3,kind:'drill',holder:'U-matkap Ø28, 2xD',insert:'Matkabın kendi ucu',D:28,len:56,on:true},
+{no:4,kind:'bore',holder:'A20 SCLCR 09',insert:'CCMT 09T304',R:.4,th:5,D:20,dmin:25,reach:60,on:true},
+{no:5,kind:'drill',holder:'U-matkap Ø18, 3xD',insert:'Matkabın kendi ucu',D:18,len:54,on:true},
+{no:6,kind:'groove',holder:'Dış kanal kateri 2525',insert:'1,5 mm kanal ucu',w:1.5,tmax:3,on:true},
+{no:7,kind:'bore',holder:'A12 SCLCR 06',insert:'CCMT 060204',R:.4,th:5,D:12,dmin:16,reach:36,on:true},
+{no:9,kind:'thr',holder:'Dış diş kateri SER 2525M16',insert:'16ER 60°',pmax:3,on:true},
+{no:10,kind:'part',holder:'Kesme kateri 2525',insert:'3 mm kesme ucu',w:3,tmax:20,on:true},
+{no:11,kind:'center',holder:'Punta matkabı A2,5x6,3',insert:'DIN 333 A, 60°',D1:2.5,D:6.3,on:true},
+{no:12,kind:'stop',holder:'Çubuk dayaması',insert:'Taret istasyonu',on:true},
+{no:8,kind:'groove',holder:'Dış kanal kateri 2525',insert:'3 mm kanal ucu',w:3,tmax:12,on:true}],
+machine:{smax:4000,g50:1800,rapid:10,tc:3,rate:'',load:'',setup:'',qty:'',kg:'',tcD:20,mTailF:'',mTailB:'',mOpen:'',mClose:'',chD:'',ovh:'',turL:''},
+part:{name:'Örnek kapak',L:24,mat:'c45',sd:95,sl:29,grip:10,grip2:'',first:'auto',brk:.3,no:1000,threads:'',tail:'',bar:'',thr:[],
+outer:[{to:10,d1:60,d2:'',hi:0,lo:-.03,r:''},{to:13,d1:54,d2:'',hi:'',lo:'',r:''},{to:16,d1:60,d2:'',hi:0,lo:-.03,r:''},{to:24,d1:90,d2:'',hi:'',lo:'',r:''}],
+inner:[{to:14,d1:45,d2:'',hi:.025,lo:0,r:''},{to:24,d1:32,d2:'',hi:'',lo:'',r:''}]},
+pim:{name:'Örnek mil',L:72,mat:'c45',sd:40,sl:78,grip:12,grip2:'',first:'auto',brk:.3,no:2000,threads:'',tail:'',bar:'',thr:[],
+outer:[{to:2,d1:16,d2:20,hi:0,lo:-.02,r:''},{to:22,d1:20,d2:'',hi:0,lo:-.02,r:''},{to:25,d1:17,d2:'',hi:'',lo:'',r:''},{to:46,d1:26,d2:'',hi:'',lo:'',r:''},{to:72,d1:36,d2:'',hi:'',lo:'',r:1}],inner:[]}};

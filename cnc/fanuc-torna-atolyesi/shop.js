@@ -1,0 +1,22 @@
+// Atölye hesapları: ISO 286 geçme, metrik diş, kesme hızı, koni, yüzey pürüzlülüğü
+(function(g){
+const LIM=[3,6,10,18,30,50,80,120,180],IT={5:[4,5,6,8,9,11,13,15,18],6:[6,8,9,11,13,16,19,22,25],7:[10,12,15,18,21,25,30,35,40],8:[14,18,22,27,33,39,46,54,63],9:[25,30,36,43,52,62,74,87,100],10:[40,48,58,70,84,100,120,140,160],11:[60,75,90,110,130,160,190,220,250]};
+const ES={d:[20,30,40,50,65,80,100,120,145],e:[14,20,25,32,40,50,60,72,85],f:[6,10,13,16,20,25,30,36,43],g:[2,4,5,6,7,9,10,12,14],h:[0,0,0,0,0,0,0,0,0]},EI={k:[0,1,1,1,2,2,2,3,3],m:[2,4,6,7,8,9,11,13,15],n:[4,8,10,12,15,17,20,23,27],p:[6,12,15,18,22,26,32,37,43]};
+// döndürür {hi,lo} mm ya da null
+function iso(fit,d){const m=/^\s*(js|JS|[A-Za-z])\s*(\d{1,2})\s*$/.exec(String(fit||''));d=+d;if(!m||!(d>0)||d>180||!IT[m[2]])return null;const i=LIM.findIndex(q=>d<=q),t=IT[m[2]][i],L=m[1],l=L.toLowerCase(),hole=L!==l;let hi,lo;
+ if(l==='js'){hi=t/2;lo=-t/2}else if(ES[l]){const e=ES[l][i];if(hole){lo=e;hi=e+t}else{hi=-e;lo=-e-t}}else if(EI[l]&&!hole){if(l==='k'&&(+m[2]<4||+m[2]>7))return null;lo=EI[l][i];hi=lo+t}else return null;return{hi:hi/1000,lo:lo/1000}}
+const PITCH={3:.5,4:.7,5:.8,6:1,8:1.25,10:1.5,12:1.75,14:2,16:2,18:2.5,20:2.5,22:2.5,24:3,27:3,30:3.5,33:3.5,36:4,42:4.5,48:5};
+const thread=(d,p)=>({ext:d-1.2269*p,major:d-.15,drill:d-1.0825*p,he:.6134*p,hi:.5413*p});
+g.SHOP={iso,thread,PITCH,
+ mount(el){const n=v=>{const q=parseFloat(String(v).replace(',','.'));return isFinite(q)?q:NaN},t=(v,k=2)=>isFinite(v)?v.toFixed(k).replace('.',','):'–',I=(id,l,v,m='decimal')=>`<label>${l}<input id="${id}" value="${v}" inputmode="${m}" autocomplete="off" autocapitalize="off"></label>`,sg=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(3).replace('.',',');
+  el.innerHTML=`<h3>Geçme toleransı</h3><div class="grid">${I('k-d','Çap','16')}${I('k-f','Geçme (H7, f7, k6)','f7','text')}</div><div class="res" id="k-iso"></div>
+  <h3>Metrik diş</h3><div class="grid">${I('k-m','Diş çapı (M)','20')}${I('k-p','Adım','2,5')}</div><div class="res" id="k-thr"></div>
+  <h3>Devir ve ilerleme</h3><div class="grid">${I('k-v','Kesme hızı (m/dk)','180')}${I('k-c','Çap','50')}${I('k-n','İlerleme (mm/dev)','0,2')}${I('k-r','Uç R','0,8')}</div><div class="res" id="k-cut"></div>
+  <h3>Koni</h3><div class="grid">${I('k-a','Büyük çap','30')}${I('k-b','Küçük çap','20')}${I('k-l','Boy','25')}</div><div class="res" id="k-con"></div>
+  <h3>Isı etkisi</h3><div class="grid"><label>Malzeme<select id="k-tm">${[['11.5','Çelik C45'],['16.5','Paslanmaz 304'],['23','Alüminyum 6082'],['10.5','Dökme demir'],['110','POM']].map(q=>`<option value="${q[0]}">${q[1]}</option>`).join('')}</select></label>${I('k-td','Ölçü','50')}${I('k-t1','Ölçüldüğü sıcaklık (°C)','35')}</div><div class="res" id="k-tmp"></div>`;
+  const q=i=>el.querySelector('#'+i),r=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`,run=()=>{const d=n(q('k-d').value),f=iso(q('k-f').value,d);q('k-iso').innerHTML=f?r('Üst sapma',sg(f.hi))+r('Alt sapma',sg(f.lo))+r('Ölçü aralığı',`${t(d+f.lo,3)} – ${t(d+f.hi,3)}`)+r('İşlenecek orta ölçü',t(d+(f.hi+f.lo)/2,3)):'<span>Çap en çok 180 mm. Miller d, e, f, g, h, js, k, m, n, p; delikler D, E, F, G, H, JS; kalite 5–11.</span>';
+   const m=n(q('k-m').value),p=n(q('k-p').value),h=thread(m,p);q('k-thr').innerHTML=m>0&&p>0&&p<m/2?r('Dış diş dibi',t(h.ext))+r('Dış dişten önce tornala',t(h.major))+r('İç diş için delik',t(h.drill))+r('G76 P (dış / iç)',`${Math.round(h.he*1000)} / ${Math.round(h.hi*1000)}`):'<span>Diş çapı ve adımı yaz.</span>';
+   const v=n(q('k-v').value),c=n(q('k-c').value),s=n(q('k-n').value),R=n(q('k-r').value),S=1000*v/Math.PI/c;q('k-cut').innerHTML=S>0&&isFinite(S)?r('Devir',Math.round(S)+' dev/dk')+r('İlerleme hızı',t(S*s,0)+' mm/dk')+r('Kuramsal pürüzlülük',R>0?'Ra '+t(s*s/(32*R)*1000)+' µm':'–'):'<span>Hız ve çapı yaz.</span>';
+   const a=n(q('k-a').value),b=n(q('k-b').value),l=n(q('k-l').value),w=Math.atan((a-b)/2/l)*180/Math.PI;{const m=+q('k-tm').value,D=n(q('k-td').value),T=n(q('k-t1').value),e=m*1e-6*D*(T-20);q('k-tmp').innerHTML=D>0&&isFinite(e)?r('Genleşme',sg(e))+r('20 °C’deki ölçü',t(D-e,3)):'<span>Ölçü ve sıcaklığı yaz.</span>'}q('k-con').innerHTML=l>0&&isFinite(w)?r('Kenar açısı',t(w,3)+'°')+r('Tam açı',t(2*w,3)+'°')+r('Koniklik',a!==b?'1:'+t(l/Math.abs(a-b)):'düz'):'<span>Çapları ve boyu yaz.</span>'};
+  el.oninput=e=>{if(e.target.id==='k-m'){const p=PITCH[n(e.target.value)];if(p)q('k-p').value=String(p).replace('.',',')}run()};run()}};
+})(globalThis);

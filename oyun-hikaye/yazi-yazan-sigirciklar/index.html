@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Yazı yazan sığırcıklar</title>
+<meta name="claude:search" content="An interactive starling murmuration at dusk over an Istanbul skyline. Up to a million birds simulated on the graphics card fold and swirl, then line up to write any word the visitor types. The pointer is a hawk the flock flees from. Turkish interface; a particle text toy, WebGL simulation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Alegreya:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d2136;--pale:#fff3df;--h:24%}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color:var(--ink);background:#f6c79b;font:500 17px/1.4 "Alegreya Sans",system-ui,sans-serif}
+main{position:relative;height:100%;overflow:hidden}
+.sky{position:absolute;inset:0 0 var(--h);background:radial-gradient(circle at 63% 100%,#fff2cd 0 7%,#ffe0a3 7.3%,#ffd39c55 28%,#ffd39c00 55%),linear-gradient(#7fa0c4,#bcc3cd 38%,#f3c9ac 68%,#ffd49a)}
+.sea{position:absolute;inset:auto 0 0;height:var(--h);background:linear-gradient(90deg,#fff2cd00 52%,#fff2cdaa 63%,#fff2cd00 74%),linear-gradient(#efbf98,#7d93ae 60%,#526c8e)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='32'%3E%3Cpath d='M24 27l-4-9C14 13 8 12 1 14 7 6 15 5 22 11l2-4 2 4c7-6 15-5 21 3-7-2-13-1-19 4z' fill='%23a3271e'/%3E%3C/svg%3E") 24 16,crosshair}
+svg.city{position:absolute;left:0;bottom:var(--h);width:100%;height:24%;pointer-events:none}
+svg.city.mir{transform:scaleY(-.55);transform-origin:bottom;opacity:.3}
+header{position:absolute;top:0;left:0;padding:20px max(16px,3vw);pointer-events:none}
+h1{margin:0;font:700 clamp(30px,4.4vw,46px)/1.05 Alegreya,Georgia,serif}
+header p{margin:6px 0 0;max-width:34ch}
+form{position:absolute;inset:auto 0 0;padding:14px max(16px,3vw) 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+input,button,select{font:inherit;font-size:17px;height:46px;border:0;border-radius:6px;padding:0 16px;color:var(--ink);background:var(--pale)}
+input{flex:1 1 200px;max-width:340px}
+button{cursor:pointer;font-weight:700}
+#move{position:absolute;left:50%;top:46%;translate:-50% -50%;height:60px;padding:0 28px;font-size:20px;background:#a3271e;color:#fff}[hidden]{display:none}
+#go{background:#a3271e;color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+output{flex:0 0 100%;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 3px #1d2136}
+</style></head><body>
+<main>
+<div class="sky"></div><div class="sea"></div>
+<canvas id="c" aria-label="Gün batımında uçan sığırcık sürüsü"></canvas>
+<svg class="city" id="city" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#b98f8c" d="M0 220V168Q120 120 260 150T560 128T820 140T1040 112T1200 150V220z"/>
+<g id="houses" fill="#5a5468"></g>
+<g fill="#2b2c42">
+<path d="M400 220V178H680V220z"/>
+<path d="M440 178V160H640V178z"/>
+<path d="M486 162A54 54 0 0 1 594 162z"/><path d="M539 110h2V92h-2z"/><circle cx="540" cy="90" r="3"/>
+<path d="M446 172A28 28 0 0 1 502 172zM578 172A28 28 0 0 1 634 172zM408 180A17 17 0 0 1 442 180zM638 180A17 17 0 0 1 672 180z"/>
+<path id="mn" d="M424 220V92l4-24 4 24V120h3v5h-3V220z"/>
+<use href="#mn" x="224"/><use href="#mn" x="-38" y="22"/><use href="#mn" x="262" y="22"/>
+<path d="M742 220V128h-4v-6h4v-12h-3v-5h4L762 66l19 39h4v5h-3v12h4v6h-4V220z"/>
+<path d="M0 220V204Q300 190 600 206T1200 198V220z"/>
+</g>
+<g fill="#ffdc93"><path d="M752 116h4v7h-4zM760 116h4v7h-4zM768 116h4v7h-4zM500 166h4v8h-4zM518 166h4v8h-4zM538 166h4v8h-4zM558 166h4v8h-4zM576 166h4v8h-4z"/></g>
+</svg>
+<header><h1>Sığırcıklara bir şey yazdır</h1><p>İmlecin bir şahin: yaklaş, kaçsınlar. Tıkla, sürü patlasın.</p></header>
+<button id="move" type="button" hidden>Sürüyü uçur</button>
+<form id="f">
+<input id="w" maxlength="28" autocomplete="off" aria-label="Sürünün yazacağı söz" placeholder="Adını yaz">
+<button id="go">Yazdır</button><button type="button" id="free">Serbest bırak</button>
+<select id="n" aria-label="Kuş sayısı"><option value="60000">60 bin kuş</option><option value="250000">250 bin kuş</option><option value="1000000">1 milyon kuş</option></select>
+<output id="o"></output>
+</form>
+</main>
+<script>{
+const $=i=>document.getElementById(i),cv=$('c'),out=$('o');
+// Evler: sabit tohumla, her açılışta aynı şehir
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;let hs='';
+for(let x=0;x<1200;x+=0){const w=16+rnd()*26,h=26+rnd()*34;hs+=`<path d="M${x} 220V${220-h}l${w/2} -8 ${w/2} 8V220z"/>`;if(rnd()>.45)hs+=`<path fill="#ffdc93" d="M${x+w*.4} ${232-h}h4v5h-4z"/>`;x+=w}
+$('houses').innerHTML=hs;
+const mir=$('city').cloneNode(true);mir.removeAttribute('id');mir.classList.add('mir');cv.before(mir);
+
+const gl=cv.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'high-performance'});
+let still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!gl)out.textContent='Bu tarayıcı WebGL2 desteklemiyor; sürü uçamıyor.';
+else{
+const SIM=`#version 300 es
+precision highp float;
+layout(location=0)in vec3 p;layout(location=1)in vec3 v;layout(location=2)in vec4 s;layout(location=3)in vec3 g;
+uniform float t,dt,since,mode,asp;uniform vec3 hawk;uniform vec3 boom;
+out vec3 P;out vec3 V;
+vec3 flock(vec3 q){
+  float T=t*.32;vec3 b=q;q*=vec3(1.05,.42,.7);
+  q+=.34*sin(q.yzx*2.3+vec3(T*1.7,T*1.1,T*.8));
+  q+=.24*sin(q.zxy*3.9+vec3(-T*1.3,T*2.1,T*1.6));
+  q+=.10*sin(q.yzx*8.1+vec3(T*2.6,-T*3.1,T));
+  float a=.8*sin(T*.7)+q.x*.9*sin(T*.5);float c=cos(a),d=sin(a);
+  q.yz=mat2(c,d,-d,c)*q.yz;
+  float w=min(1.,asp*.62);
+  return vec3(q.x*w+sin(T*.9)*asp*.26,q.y*.62*mix(.8,1.,w)+.26+.13*sin(T*1.3),q.z*.8);
+}
+void main(){
+  float m=since>s.w*1.4?mode:1.-mode;
+  vec3 aim=m>.5?g:flock(s.xyz);
+  vec3 d=aim-p;float L=length(d);
+  float k=mix(5.,11.,fract(s.w*37.))*(m>.5?1.4:1.);
+  vec3 a=d*k-v*2.*sqrt(k)*.8;
+  a+=vec3(-d.y,d.x,sin(s.w*50.))*min(L,1.)*3.2;
+  float jit=m>.5?.10:.55;
+  a+=jit*sin(p.yzx*19.+s.w*90.+t*vec3(3.1,2.7,3.7));
+  vec2 h=p.xy-hawk.xy;float r=length(h)+1e-4;
+  a.xy+=hawk.z*h/r*46.*exp(-r*r*34.);
+  a.z+=hawk.z*20.*sin(s.w*77.)*exp(-r*r*34.);
+  vec2 e=p.xy-boom.xy;float q=length(e)+1e-4;
+  a+=boom.z*vec3(e/q,sin(s.w*99.))*30.*exp(-q*q*3.);
+  V=v+a*dt;float sp=length(V);V*=min(1.,5./max(sp,1e-4));P=p+V*dt;
+}`;
+const DRAW=`#version 300 es
+precision highp float;
+layout(location=0)in vec3 p;layout(location=1)in vec3 v;layout(location=2)in vec4 s;
+uniform float few,asp,size,alpha,t,hor,flip;out float A;out float big;out float fl;
+void main(){
+  float z=1./(1.+p.z*.28);vec2 q=vec2(p.x*z,(p.y-.2)*z+.2);
+  float b=fract(s.w*613.)<few?1.:0.;
+  A=alpha*clamp(z,.6,1.3);
+  if(flip>.5){q.y=hor-(q.y-hor)*.42;q.x+=.012*sin(q.y*90.+t*2.2)+.004*sin(q.y*230.-t*3.);A*=.38;}
+  else if(b>.5)A=.9;
+  gl_PointSize=b>.5&&flip<.5?size*5.5*z:size*z;big=b*(1.-flip);
+  fl=sin(t*(11.+s.w*6.)+s.w*400.);
+  gl_Position=vec4(q.x/asp,q.y,0,1);
+  if(flip<.5&&q.y<hor-.02)gl_Position=vec4(9,9,9,1);
+}`;
+const FRAG=`#version 300 es
+precision mediump float;in float A;in float big;in float fl;out vec4 o;
+void main(){vec2 q=gl_PointCoord*2.-1.;float a=A;
+ if(big>.5){float x=abs(q.x);float d=abs(q.y+fl*.55*(x-.35));a*=1.-smoothstep(.0,.3,d-.24*(1.-x));}
+ else a*=1.-smoothstep(.55,1.15,length(q));
+ vec3 c=vec3(.085,.095,.17);o=vec4(c*a,a);}`;
+const prog=(vs,fs,tf)=>{const p=gl.createProgram();for(const[k,src]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const s=gl.createShader(k);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(p,s)}
+ if(tf)gl.transformFeedbackVaryings(p,tf,gl.INTERLEAVED_ATTRIBS);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n]=gl.getUniformLocation(p,n)}return{p,u}};
+const sim=prog(SIM,'#version 300 es\nprecision lowp float;out vec4 o;void main(){o=vec4(0);}',['P','V']),drw=prog(DRAW,FRAG);
+const tf=gl.createTransformFeedback(),HOR=-.52;
+let N=0,buf=[],vao=[],seed,goal,cur=0,asp=1,W=1,H=1,dpr=1,t=20,mode=0,since=9,word='',touched=false;
+const hawk=[9,9,0],boom=[0,0,0];
+
+function build(n){
+  buf.forEach(b=>gl.deleteBuffer(b));vao.forEach(v=>gl.deleteVertexArray(v));if(seed){gl.deleteBuffer(seed);gl.deleteBuffer(goal)}
+  N=n;const s=new Float32Array(n*4),d=new Float32Array(n*6);
+  for(let i=0;i<n;i++){let x,y,z;do{x=Math.random()*2-1;y=Math.random()*2-1;z=Math.random()*2-1}while(x*x+y*y+z*z>1);
+    s.set([x,y,z,Math.random()],i*4);d.set([x*asp-asp*.5,y*.4+.3,z],i*6)}
+  const mk=(data,use)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,use);return b};
+  seed=mk(s,gl.STATIC_DRAW);goal=mk(new Float32Array(n*3),gl.DYNAMIC_DRAW);buf=[mk(d,gl.DYNAMIC_COPY),mk(d,gl.DYNAMIC_COPY)];
+  vao=buf.map(b=>{const a=gl.createVertexArray();gl.bindVertexArray(a);
+    const at=(bf,l,k,st,of)=>{gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,k,gl.FLOAT,false,st,of)};
+    at(b,0,3,24,0);at(b,1,3,24,12);at(seed,2,4,16,0);at(goal,3,3,12,0);return a});
+  gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,null);cur=0;if(word)aim(word);
+}
+// Yazıyı görünmez bir tuvale çizip her kuşa bir piksel ver
+function aim(txt){
+  const k=document.createElement('canvas'),w=k.width=1400,wide=asp*1.8,high=.86,h=k.height=Math.max(200,Math.round(w*high/wide)),x=k.getContext('2d',{willReadFrequently:true});
+  const words=txt.split(/\s+/);let best={f:0};
+  for(let n=1;n<=Math.min(4,words.length);n++){
+    const L=[];let r=words.slice();for(let i=n;i>0;i--){const tot=r.join(' ').length/i;let l=r.shift();while(r.length>=i&&(l+' '+r[0]).length<=tot+2)l+=' '+r.shift();if(i===1&&r.length)l+=' '+r.splice(0).join(' ');L.push(l)}
+    x.font='700 100px Alegreya,Georgia,serif';const f=Math.min(...L.map(l=>w*.97/x.measureText(l).width*100),h*.86/n);if(f>best.f)best={f,L}}
+  x.font=`700 ${best.f}px Alegreya,Georgia,serif`;x.textAlign='center';x.textBaseline='middle';
+  best.L.forEach((l,i)=>x.fillText(l,w/2,h/2+(i-(best.L.length-1)/2)*best.f*.95));
+  const px=x.getImageData(0,0,w,h).data,ok=[];for(let i=0;i<w*h;i++)if(px[i*4+3]>120)ok.push(i);
+  if(!ok.length)return false;
+  const g=new Float32Array(N*3);for(let i=0;i<N;i++){const j=ok[Math.random()*ok.length|0];g[i*3]=((j%w+Math.random())/w-.5)*wide;g[i*3+1]=.24-(((j/w|0)+Math.random())/h-.5)*high;g[i*3+2]=(Math.random()-.5)*.03}
+  gl.bindBuffer(gl.ARRAY_BUFFER,goal);gl.bufferSubData(gl.ARRAY_BUFFER,0,g);gl.bindBuffer(gl.ARRAY_BUFFER,null);return true;
+}
+function write(s){s=s.trim();if(!s)return;const was=mode;if(!aim(s))return;word=s;mode=1;since=was?9:0;if(was)boom.splice(0,3,0,.2,.8);if(still)settle()}
+function free(){if(mode){mode=0;since=0;if(still)settle()}}
+function size(){const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=cv.width=Math.max(1,r.width*dpr|0);H=cv.height=Math.max(1,r.height*dpr|0);asp=W/H;if(N&&word)aim(word);if(still&&N)settle()}
+function step(dt){
+  t+=dt;since+=dt;gl.useProgram(sim.p);const u=sim.u;
+  gl.uniform1f(u.t,t);gl.uniform1f(u.dt,dt);gl.uniform1f(u.since,since);gl.uniform1f(u.mode,mode);gl.uniform1f(u.asp,asp);gl.uniform3fv(u.hawk,hawk);gl.uniform3fv(u.boom,boom);
+  gl.bindVertexArray(vao[cur]);gl.enable(gl.RASTERIZER_DISCARD);gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,tf);gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER,0,buf[1-cur]);
+  gl.beginTransformFeedback(gl.POINTS);gl.drawArrays(gl.POINTS,0,N);gl.endTransformFeedback();
+  gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER,0,null);gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,null);gl.disable(gl.RASTERIZER_DISCARD);cur=1-cur;boom[2]*=Math.exp(-dt*9);
+}
+function draw(){
+  gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  gl.useProgram(drw.p);const u=drw.u,s=(N>5e5?1.35:N>1e5?1.7:2.2)*Math.max(1,dpr*.9);
+  gl.uniform1f(u.asp,asp);gl.uniform1f(u.size,s);gl.uniform1f(u.alpha,Math.min(.85,.42*W*H/(N*s*s)));gl.uniform1f(u.t,t);gl.uniform1f(u.hor,HOR);gl.uniform1f(u.few,900/N);
+  gl.bindVertexArray(vao[cur]);for(const f of[1,0]){gl.uniform1f(u.flip,f);gl.drawArrays(gl.POINTS,0,N)}gl.bindVertexArray(null);
+}
+function settle(){for(let i=0;i<300;i++)step(1/60);draw()}
+let last=0,fr=0,mark=0;const nf=new Intl.NumberFormat('tr-TR');
+function loop(now){const dt=Math.min(.033,(now-last)/1000||.016);last=now;step(dt);draw();fr++;
+  if(now-mark>1000){if(mark)out.textContent=`${nf.format(N)} kuş, saniyede ${Math.round(fr*1000/(now-mark))} kare`;fr=0;mark=now}requestAnimationFrame(loop)}
+const at=e=>{const r=cv.getBoundingClientRect();return[((e.clientX-r.left)/r.width*2-1)*asp,1-(e.clientY-r.top)/r.height*2]};
+cv.addEventListener('pointermove',e=>{const[x,y]=at(e);hawk[0]=x;hawk[1]=y;hawk[2]=1});
+for(const k of['pointerleave','pointercancel'])cv.addEventListener(k,()=>hawk[2]=0);
+cv.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')hawk[2]=0});
+cv.addEventListener('pointerdown',e=>{const[x,y]=at(e);boom.splice(0,3,x,y,2.2)});
+$('f').addEventListener('submit',e=>{e.preventDefault();touched=true;write($('w').value||'merhaba')});
+$('w').addEventListener('input',()=>touched=true);
+$('free').addEventListener('click',()=>{touched=true;free()});
+$('n').addEventListener('change',e=>{build(+e.target.value);if(still)settle()});
+const show=()=>{setTimeout(()=>touched||write('Şaşırdın mı?'),4500);setTimeout(()=>touched||free(),13000)};
+// Sistemde animasyon kapalıysa hareket ancak bu düğmeyle başlar
+$('move').addEventListener('click',()=>{still=false;$('move').hidden=true;last=performance.now();requestAnimationFrame(loop);if(!touched)show()});
+const start=d=>{
+  size();const n=d.n||(matchMedia('(pointer:coarse)').matches?60000:250000);$('n').value=n;build(n);
+  if(d.w)$('w').value=d.w;
+  new ResizeObserver(size).observe(cv);
+  document.fonts.load('700 100px Alegreya','ışğ').catch(()=>{}).then(()=>{
+    if(d.word){touched=true;write(d.word)}
+    else if(still);
+    else show()});
+  if(still){$('move').hidden=false;settle();out.textContent=nf.format(N)+' kuş'}else requestAnimationFrame(loop)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({n:N,w:$('w').value,word:mode&&touched?word:''}));
+hot?.ready?hot.ready(d=>start(d||{})):start(hot?.data??{});
+}
+}</script></body></html>

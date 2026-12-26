@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sığınak 12: on tarz</title>
+<meta name="claude:search" content="Sığınak 12 adlı tek odalı 3B simülasyon oyunu için on grafik tarzı. Yeraltı sığınağında yaşayan beş kişi ve telsiz masası, aynı sahne on farklı görünümle tarayıcıda canlı çizilir: sinematik, siyah beyaz, maket, ahşap, kil, yağlı boya, çizgi roman, siluet, eski konsol, fosfor ekran. Tarz seçilir, sahne döndürülür, kişilere yakından bakılır. Art style gallery, WebGL diorama, bunker game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Saira:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1b2b25;--kat:#263a32;--ink:#efe8d6;--so:#b9c4b4;--kir:#c8402c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 Saira,"Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 372px;grid-template-rows:minmax(0,1fr);overflow:hidden}
+h1,h2{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid #ffd7a0;outline-offset:2px}
+#sahne{position:relative;background:#070b0a;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#yuk{position:absolute;inset:0;background:#070b0a url(kucuk/kapak.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:26px;transition:opacity .8s;text-shadow:0 1px 6px #000}
+#yuk.git{opacity:0;pointer-events:none}
+#yuk i{display:block;height:6px;background:#ffffff40;max-width:380px}#yuk b{display:block;height:100%;width:0;background:var(--kir)}
+#bak{position:absolute;left:14px;right:14px;bottom:14px;display:flex;gap:6px;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#bak>*{pointer-events:auto}#kim{display:flex;flex-wrap:wrap;gap:4px}
+#kim button,#lam{min-height:44px;padding:0 14px;background:#13201bd9;font-weight:500;border-radius:4px}
+#kim button:hover{background:#2c453b}#kim button[aria-pressed=true]{background:var(--ink);color:#16211c}
+#lam{background:var(--kir);font-weight:600;padding:0 20px;min-height:52px;flex:none;user-select:none;-webkit-user-select:none;touch-action:none}#lam:hover{background:#d9503b}#lam.bas{background:#ffb75c;color:#2b1205}
+aside{overflow:auto;padding:22px 20px 28px;scrollbar-color:#51685d transparent}
+aside h1{font-size:36px;text-wrap:balance;font-weight:700}
+aside>p{margin:8px 0 18px;color:var(--so)}#alt{display:none;font-size:15px}
+#sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+#sec button{text-align:left;font-weight:500;line-height:1.2;font-size:15px}
+#sec img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:3px;margin-bottom:6px;outline:0 solid var(--kir)}
+#sec button:hover img{filter:brightness(1.18)}
+#sec [aria-pressed=true] img{outline-width:4px}
+#sec b{font:700 19px/1 "Saira Condensed","Arial Narrow",sans-serif;margin-right:6px}
+#ad{position:absolute;left:0;top:0;max-width:min(560px,100%);padding:20px 22px 60px;background:radial-gradient(120% 120% at 0 0,#060a09e0 0,#060a0900 72%);pointer-events:none}
+#ad h2{font-size:clamp(28px,3.4vw,46px);font-weight:700}#ad p{margin:6px 0 0;max-width:44ch;text-shadow:0 1px 4px #000}
+#ad small{display:block;margin-top:6px;font-size:14px;color:#d5d9cb;max-width:52ch;text-shadow:0 1px 4px #000}
+[hidden]{display:none!important}
+@media(max-width:860px){body{display:flex;flex-direction:column;height:100svh}#sahne{flex:1 1 auto;min-height:300px}
+aside{flex:none;display:flex;flex-direction:column;padding:10px 0 14px;overflow:visible}aside h1,aside>p{display:none}#alt{display:block!important;order:2;margin:8px 16px 0!important;min-height:4.2em;line-height:1.4}
+#sec{order:1;display:flex;align-items:flex-start;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 16px;scrollbar-width:none}#sec button{flex:0 0 132px;scroll-snap-align:center;font-size:14px}#sec img{margin-bottom:4px}
+#ad{padding:12px 16px 40px}#ad small{display:none}#ad p{font-size:15px;line-height:1.35}#bak{left:8px;right:8px;bottom:8px}#kim{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-radius:4px}#kim button{padding:0 11px;font-size:15px;flex:none}#lam{padding:0 13px;min-height:44px}#yuk{padding:16px}}
+</style>
+</head>
+<body>
+<div id="sahne"><canvas id="c" aria-label="Sığınağın kesiti: beş kişi telsizin çevresinde"></canvas>
+<div id="ad" aria-live="polite"><h2></h2><p></p><small></small></div>
+<div id="bak"><div id="kim" role="group" aria-label="Kime bakılsın"></div><button id="lam" title="Basılı tut">Telsize bas</button></div>
+<div id="yuk"><span id="yz">Sığınak yükleniyor</span><i><b id="yb"></b></i></div></div>
+<aside><h1>Sığınak 12: on tarz</h1><p>Aynı oda, aynı beş kişi, on görünüm. Hepsi canlı çiziliyor. Sürükleyip döndür, yakınlaştır, kişilere bak. Beğendiğinin numarasını sohbete yaz.</p><p id="alt"></p><div id="sec"></div></aside>
+<script type="module" src="ana.js"></script>
+</body>
+</html>

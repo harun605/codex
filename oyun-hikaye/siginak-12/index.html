@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sığınak 12</title>
+<meta name="claude:search" content="Sığınak 12: tek odada geçen, gerçekçi 3B Türkçe yaşam simülasyonu ve hikâye oyunu, on iki gece. Yer altında dört yüz gündür kapalı kalan beş kişi odada yürür, yer, uyur, küser, barışır. Oyuncu ne yazarsa o olur: kedi gelir, kar yağar, biri gider, biri ölür; Claude sahneyi canlı yazar. Boru, ışık, soba, su, fare, fotoğraf, haber, müzik, kapı ve telsizle dışarıdan müdahale edilir. AI-directed bunker life simulation, improvised story game, Turkish.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Saira+Condensed:wght@600;700&family=Saira:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f1eadb;--so:#c3c6b6;--kir:#c8402c;--am:#ffc27a;--kl:0px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#060a09}
+body{color:var(--ink);font:400 17px/1.45 Saira,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+h1,h2{font-family:"Saira Condensed","Arial Narrow",sans-serif;line-height:1;margin:0;font-weight:700}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ilk{background-size:auto}#pos{position:fixed;inset:0;background:#060a09 url(kapak.jpg) 58% 50%/cover;transition:opacity 1.2s}#pos.git{opacity:0;pointer-events:none}
+#ust{position:fixed;left:0;right:0;top:0;display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;pointer-events:none}
+#ust b{flex:1;font:600 17px/1 "Saira Condensed","Arial Narrow",sans-serif;color:var(--so);text-shadow:0 1px 4px #000}
+#ust button{pointer-events:auto;min-height:44px;padding:0 12px;color:var(--ink);font-size:15px;font-weight:500;background:#0b1210c8;border-radius:4px}
+#bal{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.balon{position:absolute;left:0;top:0;width:max-content;max-width:min(270px,72vw);padding:8px 12px 9px;text-align:left;background:#f1eadb;color:#1b1712;border-radius:9px;pointer-events:auto;animation:bal .16s ease-out;transition:opacity .25s}
+.balon.git{opacity:0}
+.balon::after{content:"";position:absolute;left:var(--ix,50%);bottom:-8px;margin-left:-8px;border:8px solid #0000;border-bottom:0;border-top-color:#f1eadb}
+.balon[data-yan=sol]::after{left:-7px;bottom:12px;margin:0;border:8px solid #0000;border-left:0;border-right-color:#f1eadb}
+.balon[data-yan=sag]::after{left:auto;right:-7px;bottom:12px;margin:0;border:8px solid #0000;border-right:0;border-left-color:#f1eadb}
+.balon b{display:block;font:700 14px/1.15 "Saira Condensed","Arial Narrow",sans-serif;color:#9a3a1c}
+.balon p{margin:1px 0 0;font-size:16px;line-height:1.3;font-weight:500;text-wrap:pretty;overflow-wrap:anywhere}.balon i{font-style:normal;opacity:0}
+.balon.ben{background:#254436;color:#f1eadb}.balon.ben::after{border-top-color:#254436}.balon.ben b{color:#a9d3bd}
+@keyframes bal{from{opacity:0}}
+#duy{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#alt{position:fixed;left:0;right:0;bottom:var(--kl);display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+#alt>*{width:100%;max-width:760px}
+#bit{align-self:flex-start;padding:4px 16px}
+#durum{margin:0;width:auto!important;align-self:flex-start;background:#0b1210c8;border-radius:5px;padding:7px 11px;font-size:15px;line-height:1.35;color:var(--ink);text-shadow:0 1px 4px #000,0 0 12px #000;text-wrap:pretty}#durum:empty{display:none}
+#panel{display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+#mud,#one{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:2px 12px}#mud::-webkit-scrollbar,#one::-webkit-scrollbar{display:none}
+#mud button,.menu button{min-height:46px;padding:4px 14px;background:#1d2a25f0;border-radius:5px;font-size:15px;font-weight:500;line-height:1.15}
+#mud button{flex:none;white-space:nowrap}#mud button:hover,.menu button:hover{background:#2d4038}#mud button:active{background:#3c5449}
+#kips{display:flex;gap:8px;align-items:stretch}#kip{display:flex;background:#0a110fe6;border-radius:6px;padding:3px;flex:none}#kip button{min-height:44px;padding:0 13px;border-radius:4px;font-size:16px;color:var(--so)}#kip [aria-pressed=true]{background:#e9dfc8;color:#1b1712;font-weight:600}
+#ana{margin-left:auto;min-height:50px;padding:0 16px;background:#8a5a1d;border-radius:5px;font-weight:600;font-size:16px;line-height:1.15}#ana:hover{background:#a06c28}
+#kur{align-self:flex-start;width:auto!important;margin:0;background:#0b1210c8;border-radius:5px;padding:7px 11px;font-size:15px;color:var(--am)}#kur i{display:inline-block;width:5px;height:5px;margin-left:5px;border-radius:50%;background:currentColor;animation:nab 1.2s infinite}#kur i:nth-child(2){animation-delay:.2s}#kur i:nth-child(3){animation-delay:.4s}@keyframes nab{0%,60%,100%{opacity:.25}30%{opacity:1}}
+#izl{position:fixed;inset:0;overflow:hidden;pointer-events:none}.iz{position:absolute;left:0;top:0;width:44px;height:44px;pointer-events:auto}.iz::before{content:"";position:absolute;left:18px;top:18px;width:8px;height:8px;border-radius:50%;background:#ffe2ab;box-shadow:0 0 10px 3px #ffc27a90;animation:nab 2.6s infinite}
+#kara{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .42s}#kara.ac{opacity:1}
+#perde{position:fixed;left:0;right:0;top:24%;text-align:center;pointer-events:none;opacity:0;text-shadow:0 2px 18px #000,0 0 40px #000}#perde strong{display:block;font:700 clamp(44px,13vw,84px)/1 "Saira Condensed","Arial Narrow",sans-serif}#perde span{font-size:20px}#perde.ac{animation:per 4.2s}@keyframes per{0%,100%{opacity:0}14%,72%{opacity:1}}
+#mud [aria-disabled=true]{opacity:.45}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.menu button{background:#35503f}
+#kart{pointer-events:auto;background:#0d1512f2;border-radius:8px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:start}
+#kart b{font:700 22px/1.1 "Saira Condensed","Arial Narrow",sans-serif}#kart p{margin:0;grid-column:1/-1;font-size:15px;line-height:1.35}#kart .kim,#kyak{color:var(--so)}#kart.bulgu .kim{color:var(--ink)}#kic{font-style:italic;color:#e9cfa4}
+#kart button{min-height:44px;padding:0 14px;background:#2a3b34;border-radius:5px;font-size:15px}#takip{grid-column:1/-1;justify-self:start;margin-top:8px}#kkapa{margin:-4px -6px 0 0}
+.ort{position:fixed;inset:0;z-index:5;background:#060a09f5;display:flex;align-items:center;justify-content:center;padding:20px}.ort>div{max-width:42ch}.ort button{min-height:52px;padding:0 22px;background:#2d4038;border-radius:5px;margin-top:18px}
+#dokum>div{width:100%;max-width:620px;max-height:100%;display:flex;flex-direction:column}#dokl{overflow:auto;flex:1}#dokl p{margin:0 0 9px}#dokl b{color:var(--am);font-weight:600;margin-right:4px}#dokl .so{color:var(--so);font-size:15px}#dokl h3{font:700 20px/1.2 "Saira Condensed","Arial Narrow",sans-serif;margin:16px 0 4px;color:var(--am)}
+#sek{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;flex:none}#sek::-webkit-scrollbar{display:none}#sek button{margin:0;min-height:44px;padding:0 13px;background:none;color:var(--so);flex:none}#sek [aria-pressed=true]{background:#e9dfc8;color:#1b1712;font-weight:600}
+.kay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;margin-bottom:12px}.kay div{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff1f;font-size:16px}.kay strong{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.kay .az strong{color:#ff8f78}
+.kisi{padding:9px 0;border-bottom:1px solid #ffffff14}.kisi b{display:block}.kisi span{display:block;font-size:16px;line-height:1.4}.kagit{background:#e6dcc0;color:#23304f;font:400 18px/28px Kalam,"Segoe Print",cursive;padding:18px 20px;border-radius:3px}.kagit h2{font:700 22px/28px Kalam,cursive;margin-top:14px}#dokl .kagit p{margin:0}.kagit .s{margin-top:14px!important}.kagit q{color:#14181f;quotes:"“" "”"}.kagit em{font-style:normal;color:#a03a2a}#dokl .ayar{margin:6px 0;display:block}#dokl b.ben{color:#a9d3bd}#dkapa{align-self:flex-start}
+#yaz{pointer-events:auto;display:flex;flex-direction:column;gap:8px}
+#vaz{flex:none;min-height:54px;padding:0 12px;background:#1d2a25f0;border-radius:5px}
+#one button{flex:none;min-height:44px;padding:0 14px;background:#1d2a25e0;border-radius:22px;font-size:16px}#one button:hover{background:#2d4038}
+#sat{display:flex;gap:8px}
+#sat input{flex:1;min-height:54px;padding:0 14px;background:#0a110fe6;border:1.5px solid #6b7a70;border-radius:5px;font-size:17px}#sat input::placeholder{color:#a5ada0}
+#sat input:focus{outline:0;border-color:var(--am)}
+#bas{flex:none;min-height:54px;padding:0 18px;background:var(--kir);border-radius:5px;font-weight:600}#bas:hover{background:#d9503b}#bas:active{background:#ffb75c;color:#2b1205}
+#masa{pointer-events:auto;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:stretch}
+#masa canvas{width:100%;aspect-ratio:4/3;display:block;border-radius:10px;background:#020a05}
+#geg{background:#c9b98a;color:#241c10;border-radius:6px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:14px;line-height:1.3}
+#geg strong{display:block;font:700 clamp(28px,8vw,40px)/1 "Saira Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+#ilk{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:14px;padding:24px 24px calc(34px + env(safe-area-inset-bottom));background:linear-gradient(#05090830,#05090800 30%,#050908d0 72%,#050908f2);transition:opacity .9s}
+#ilk.git{opacity:0;pointer-events:none}
+#ilk h1{font-size:clamp(58px,17vw,120px)}#ilk p{margin:0;max-width:36ch;font-size:18px;text-wrap:pretty}#ilk small{font-size:14px;line-height:1.4;color:var(--so);max-width:44ch}
+#ac{min-height:58px;padding:0 28px;background:var(--kir);border-radius:5px;font-weight:600;font-size:19px}#ac:hover{background:#d9503b}
+#yb{width:min(300px,70vw);height:6px;background:#ffffff30}#yb i{display:block;height:100%;width:0;background:var(--am)}
+#def{position:fixed;inset:0;overflow:auto;background:#070b0a;padding:calc(24px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom));animation:gel 1.2s}
+@keyframes gel{from{opacity:0}}
+#say{max-width:620px;margin:0 auto;background:#e6dcc0 repeating-linear-gradient(#0000 0 33px,#8fa3a86b 33px 34px);color:#23304f;font:400 20px/34px Kalam,"Segoe Print",cursive;padding:34px 22px 34px 52px;position:relative;box-shadow:0 20px 60px #000}
+#say::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:1.5px;background:#c4604f80}
+#say h2{font:700 26px/34px Kalam,cursive}#say p{margin:0}#say .s{margin-top:34px}#say q{color:#14181f;quotes:"“" "”"}#say em{font-style:normal;color:#a03a2a}
+#son{max-width:620px;margin:22px auto 0;display:flex;flex-direction:column;gap:14px;align-items:flex-start}#son p{margin:0;color:var(--so)}
+#son button{min-height:52px;padding:0 22px;background:var(--kir);border-radius:5px;font-weight:600}#bastan{min-height:44px;padding:0 4px;color:var(--so);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:480px){#ust{gap:6px;padding-left:10px;padding-right:10px}#ust button{padding:0 10px}#ust b{font-size:16px}#tum{display:none}}
+@media (min-width:640px){#alt{align-items:flex-start;padding-left:20px;padding-right:20px}#panel,#yaz{max-width:1240px!important}#mud,#one{margin:0;padding:2px 0}#yaz{flex-direction:row;flex-wrap:wrap;align-items:stretch}#one{flex:0 0 100%}#kips{display:contents}#sat{flex:1;min-width:0;order:1}#ana{order:2;margin:0;min-height:54px}#kart{max-width:360px}#mud button{font-size:16px}}
+@media (min-width:900px){#masa{position:fixed;right:24px;bottom:24px;width:380px}.balon p{font-size:18px}.balon{max-width:320px}#ilk{padding:48px}#alt{padding-bottom:22px}}
+@media (max-height:520px){#masa{position:fixed;right:12px;top:60px;width:300px}#alt{gap:6px;padding-top:4px;padding-bottom:8px}#mud{flex-wrap:nowrap}#mud button{min-height:44px}#sat input,#bas,#vaz,#ana{min-height:46px}#ilk h1{font-size:56px}#ilk{gap:8px;padding-top:12px;padding-bottom:16px}#ilk p{font-size:16px}#kart{position:fixed;left:16px;top:58px;width:320px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Sığınağın içi: beş kişi odada yaşıyor. Ok tuşlarıyla gez, artı ve eksiyle yaklaş."></canvas>
+<div id="izl"></div><div id="bal"></div><div id="kara"></div><div id="perde" aria-hidden="true"><strong></strong><span></span></div><div id="duy" aria-live="polite"></div><div id="pos"></div>
+<div id="ust" hidden><b id="gunb">Gün 400</b><button id="tum">Bütün oda</button><button id="dok">Durum</button><button id="sesd">Ses açık</button></div>
+<div id="alt" hidden>
+ <div id="kart" hidden><b></b><button id="kkapa">Kapat</button><p class="kim"></p><p><span id="kne"></span>. <span id="khal"></span>.</p><p id="kic"></p><p id="kyak"></p><button id="takip"></button></div>
+ <p id="durum" role="status"></p>
+ <div id="masa" hidden><canvas id="kam" width="320" height="240" aria-label="Dışarıdaki kameranın bulanık görüntüsü"></canvas><div id="geg"><span>Radyasyon</span><span><strong id="gd">0,00</strong> µSv/saat</span><span>Son ayar: 211 gün önce</span></div></div>
+ <p id="kur" role="status" hidden>Sahne kuruluyor<i></i><i></i><i></i></p>
+ <div id="panel">
+  <div id="mbirak" class="menu" hidden><button data-t="seker">Şeker</button><button data-t="ilac">İlaç</button><button data-t="not">Not</button><button data-t="yemek">Yemek</button><button data-t="pil">Pil</button></div>
+  <div id="mmuzik" class="menu" hidden><button data-t="vals">Vals</button><button data-t="ninni">Ninni</button><button data-t="oyun">Oyun havası</button></div>
+  <div id="mud"><button data-m="boru">Boruya vur</button><button data-m="isik">Işığı kes</button><button data-m="birak">Bir şey bırak</button><button data-m="muzik">Müzik çal</button><button data-m="kapi">Kapıyı çal</button><button data-m="foto">Fotoğraf it</button><button data-m="haber">Haber yayınla</button><button data-m="soba">Sobayı söndür</button><button data-m="su">Suyu kes</button><button data-m="fare">Fare sal</button></div>
+ </div>
+ <form id="yaz"><div id="one" hidden></div><div id="kips"><div id="kip" role="group" aria-label="Nasıl?"><button type="button" id="kolsun" aria-pressed="true">Ne olsun?</button><button type="button" id="ktel" aria-pressed="false">Telsiz</button></div><button type="button" id="ana">Geceyi başlat</button></div><div id="sat"><button type="button" id="vaz" hidden>Vazgeç</button><input id="gir" maxlength="300" autocomplete="off" enterkeyhint="send" aria-label="Ne olmasını istediğin ya da telsizde söyleyeceğin"><button id="bas">Olsun</button></div></form>
+</div>
+<div id="ilk"><h1>Sığınak 12</h1><p>Yer altında beş kişi dört yüz gündür aynı odada yaşıyor. Sen dışarıdaki sessin. Ne yazarsan o olur, on iki gece boyunca hatırlarlar.</p><div id="yb"><i></i></div><button id="ac" hidden>Odaya bak</button><button id="bastan" hidden>Baştan başla</button><small id="not">Yazdıklarını Claude o anda sahneye çevirir; bu senin Claude kullanımından düşer. İzin vermezsen hazır sahnelerle ve bilinen isteklerle oynanır. İlerleme bu cihazda saklanır. Konuşma tınıları: Piper; ses verisi ISSAI KazakhTTS2 (CC BY 4.0) ve Nabu Casa (CC0), değiştirilerek kullanıldı.</small></div>
+<div id="dokum" class="ort" hidden><div><div id="sek"><button data-s="durum">Durum</button><button data-s="konus">Konuşulanlar</button><button data-s="defter">Defter</button><button data-s="sir">Gizli köşeler</button><button data-s="ayar">Ayarlar</button></div><div id="dokl"></div><button id="dkapa">Odaya dön</button></div></div>
+<div id="def" hidden><div id="say"></div><div id="son"><p id="sonm"></p><button id="geri">Odaya dön</button></div></div>
+<script type="module" src="oyun.js"></script>
+</body>
+</html>

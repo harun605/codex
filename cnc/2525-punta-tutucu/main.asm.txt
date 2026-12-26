@@ -1,0 +1,14 @@
+partdown 2
+assembly "2525 CNC punta tutucu" {
+  use holder = part("holder.part")
+  use drill = part("center_drill.part", shank_d: holder.drill_d)
+  use screws = part("set_screw.part", copies: 2, grip: holder.pocket_z - holder.drill_d / 2)
+
+  // Matkap, setskurlar gevşekken eksen boyunca ayarlanır. 2 mm'den fazlasında talaş kanalı vidanın altına girer.
+  joint drill_slide = prismatic(holder.bore_mid, drill.mid, same_way: true, limit: -2..2, at: 0)
+
+  // Setskurların düz ucu matkap gövdesine basar.
+  joint screw_seats = fixed(holder.seats, screws.seat, same_way: true)
+  // Dişli delikler matkap çapında (5 mm) çizildi; vida dişi bu yüzden deliğe 0.5 mm girer.
+  fit screw_threads = threaded(screws, holder, pitch: 1)
+}

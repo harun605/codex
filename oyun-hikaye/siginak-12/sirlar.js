@@ -1,0 +1,18 @@
+// Gizli köşeler: odadaki noktalara dokununca bulunan sırlar. p: dünya noktası, r: dokunma yarıçapı (m), g: ilk görülebildiği gece.
+export const SIR={
+ raf1:{kisa:'Sevgi boş ilaç kutularını rafın arkasına saklamış',yer:'Rafın arkası',p:[-1.45,3.1,1.5],g:1,m:['Konservelerin arkasında üst üste dizilmiş ilaç kutuları. Hepsinin içi boş.','Birinin kapağında Sevgi’nin yazısı: “Halil’e söyle. Yarın. Yarın söyle.”']},
+ raf2:{kisa:'Sevgi son hapları İpek için ayırmış',yer:'Rafın arkası',p:[-1.45,3.1,1.5],g:5,m:['Boş kutuların altında bir mendil. İçinde üç hap, ikiye bölünmüş.','Mendilin köşesine iğneyle bir harf işlenmiş: İ.']},
+ sandik1:{kisa:'Halil oğluna yollayamadığı mektuplar yazıyor',yer:'Sandığın dibi',p:[-1.72,1.1,.22],g:1,m:['İplikle bağlı mektuplar. Hiçbirinde pul yok.','“Oğlum, bugün de kapıyı kontrol ettim. Çalarsan açarım. Yüzüncü gün.”']},
+ sandik2:{kisa:'Halil ilk hafta duvardaki vuruşları duymuş ve saklamış',yer:'Sandığın dibi',p:[-1.72,1.1,.22],g:6,m:['En alttaki mektup hiç katlanmamış.','“Oğlum, duvara dokuz gün vurdular. Boru dedim, geçtim. Onuncu gün sustular. Bunu senden başkasına yazamam.”']},
+ cetele1:{kisa:'Çetelede 211. güne iki çentik atılmış',yer:'Çentikler',p:[.2,3.38,1.75],g:2,m:['Dört yüz çentik. Beşerli, düzgün, Halil’in eli.','İki yüz on birinci günde çizgi iki tane. Biri ince, çocuk eli kadar alçakta.']},
+ cetele2:{kisa:'Çentikleri bir süre İpek atmış; gün sayısı bir fazla olabilir',yer:'Çentikler',p:[.2,3.38,1.75],g:7,m:['Alçaktaki çentiğin yanında küçük bir yazı: “Halil amca bugün kalkmadı. Ben attım.”']},
+ sigorta1:{kisa:'Sigorta kutusunda “12-A / 12-B ortak hat” yazıyor',yer:'Sigorta kutusu',p:[.52,3.35,1.12],g:2,m:['Kapağın içinde soluk bir etiket: “12-A / 12-B ortak hat. Kesintide iki tarafa haber ver.”','B harfinin üstü çizilmiş.']},
+ kapi1:{kisa:'Kapının mührü içeriden vurulmuş',yer:'Kapının mührü',p:[-2.6,3.2,1.35],g:1,m:['Mühür kurşunu içeride. Bu kapıyı dışarıdan kimse kilitlememiş.']},
+ kapi2:{kisa:'Kapının altında içeri itilmiş bir kâğıt var',yer:'Kapının altı',p:[-2.6,3.2,1.35],g:8,m:['Eşiğin altında yarısı görünen bir kâğıt. Üstünde ayak izi var.','“Merkez boş. Beklemeyin.” Tarih, yüz doksanıncı gün.']},
+ resim1:{kisa:'İpek’in bir resminde altı kişi var',yer:'İpek’in resimleri',p:[1.05,3.38,1.6],g:1,m:['El ele tutuşmuş çöp adamlar. Beş kişi, bir de duvarın öbür yanında tek başına biri.','Resim yeni değil. Kâğıt sararmış.']},
+ resim2:{kisa:'İpek, sesi çizmiş',yer:'İpek’in resimleri',p:[1.05,3.38,1.6],g:3,m:['Yeni bir resim eklenmiş: elinde mikrofon tutan biri. Yüzü boş bırakılmış.','Altında: “Sen. Yüzünü bilmiyorum.”']},
+ telsiz1:{kisa:'Yusuf bir frekansın altını üç kere çizmiş',yer:'Telsizin arkası',p:[-.12,1.42,1.0],g:1,m:['Kasanın arkasına bantlanmış bir liste. Yüzlerce frekans, hepsi karalanmış.','Biri karalanmamış. Yanında: “Burada biri nefes alıyor.”']},
+ ranza1:{kisa:'İpek kaçış çantası hazırlamış',yer:'Ranzanın altı',p:[2.4,2.7,.22],g:1,m:['Küçük bir bez çanta. İçinde iki konserve, bir çift çorap, bir taş.','Kâğıtta liste: “Kapı açılınca alınacaklar.” En üstte: “Sevgi abla.”']},
+ su1:{kisa:'Su tankının borusu duvarın öbür yanına da gidiyor',yer:'Su tankının arkası',p:[3.12,.95,1.15],g:4,m:['Boru tanktan çıkıp ikiye ayrılıyor. Biri odaya, biri duvarın içine.','Duvara giden kolun vanası açık. Birisi hâlâ aynı sudan içiyor.']},
+ soba1:{kisa:'Murat bazı defter sayfalarını yakmış',yer:'Sobanın külü',p:[-3.12,.78,.45],g:2,m:['Külün içinde yanmamış bir köşe. Murat’ın rakamları.','“...kişi başı hesap: dört kişi olsaydık...” Gerisi yanmış.']},
+ menfez1:{kisa:'Havalandırma iki odayı birbirine bağlıyor',yer:'Havalandırma',p:[-1.0,.7,2.25],g:5,m:['Izgaranın içinde bir ip. Ucu yukarı değil, yana gidiyor. Duvara doğru.']}};

@@ -1,0 +1,40 @@
+partdown 2
+part "Punta matkabı A3.15x8" {
+  material "HSS M2" (density: 0.00816 g/mm3)
+  color "#8f8e84"
+  bought
+  designation "DIN 333 A 3.15x8x50 HSS"
+
+  param d: length = 3.15 in 2..5 "Uç çapı"
+  param shank_d: length = 8 in 5..10 "Gövde çapı"
+  param total: length = 50 in 40..60 "Boy"
+  param pilot: length = 4.6 in 3..7 "Uç boyu"
+  param web: length = 0.3 in 0.2..0.6 "Kanal tabanının eksene uzaklığı"
+
+  let h = total / 2
+  let cone_end = h - pilot - (shank_d - d) / 2 / tan(30 deg)
+  let run_out = cone_end - 1
+
+  // Dönel gövde: iki uçta pilot ve 60 derece havşa konisi.
+  sketch half_section on xz {
+    half = polygon([[0, -h], [d / 2, -h], [d / 2, -h + pilot], [shank_d / 2, -cone_end], [shank_d / 2, cone_end], [d / 2, h - pilot], [d / 2, h], [0, h]])
+  }
+  blank = revolve(half_section, axis: y)
+
+  // rough: Talaş kanalı düz, bıçak çıkışı R5 alındı; koni sırtının taşlama açısı modele konmadı.
+  sketch flute_plan on xz(6) {
+    groove = path([web, h + 1], line([web, run_out]), arc([5, run_out - sqrt(25 - (web) * (web))], center: [web + 5, run_out], way: ccw), line([5, h + 1]))
+  }
+  flute = cut(flute_plan, depth: 6 - web)
+
+  // 118 derece uç: her kesici ağız, arkasında 10 derece boşlukla taşlanır.
+  frame facet = place(origin: [0, 0, h], z: [tan(10 deg), tan(31 deg), -1], x: [1, 0, tan(10 deg)])
+  sketch facet_plan on facet { all = rect(30, 30) }
+  lip = cut(facet_plan, depth: 4)
+
+  // Karşı ağız ve matkabın öbür ucu.
+  second_lip = spin(flute + lip, count: 2, about: z)
+  other_end = spin(flute + lip + second_lip, count: 2, about: x)
+
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

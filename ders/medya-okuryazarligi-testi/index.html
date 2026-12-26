@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Medya okuryazarlığı testi</title>
+<meta name="claude:search" content="Medya Okuryazarlığı dersi için Türkçe test sitesi. 11 bölümün her birinde 10 soru ve ayrıca 25 soruluk karışık sınav var: çoktan seçmeli, doğru yanlış ve boşluk doldurma. Ana ekran televizyon test kartının renkli çubukları gibi görünür, her çubuk bir bölümdür ve puanı gösterir. Quiz, deneme sınavı, soru bankası.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141413);--ink:light-dark(#141413,#f5f5f1);--sub:light-dark(#5b5b57,#aaaaa3);--line:light-dark(#d9d9d4,#3a3a37);--soft:light-dark(#f2f2ee,#20201e);--ok:light-dark(#0b7a3b,#5fd98d);--okb:light-dark(#dff5e6,#12331f);--no:light-dark(#bb2413,#ff8b7a);--nob:light-dark(#fde6e2,#3f1a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}h1,h2{font-stretch:118%;font-weight:750;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;text-align:start;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;text-align:center}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:active{transform:translateY(1px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.card{background:#111110;color:#f7f7f3}
+.bars{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));height:clamp(230px,40vh,360px)}
+.bars button{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:0 0 12px;background:var(--c);color:var(--t);align-items:center;transition:padding .18s}
+@media(hover:hover){.bars button:hover{padding-bottom:24px}}.bars :focus-visible{outline-color:#fff;outline-offset:-5px}
+.dots{display:grid;gap:4px;width:44%;max-width:30px}
+.dots i{height:clamp(7px,1.35vh,12px);border-radius:2px;background:currentColor;opacity:.17}.dots i.on{opacity:1}
+.bars b{font-size:clamp(17px,3vw,28px);font-stretch:110%;font-weight:800;line-height:1}
+.pluge{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));height:18px}.pluge i:nth-child(even){background:#111110!important}
+.id{display:grid;gap:22px;padding-block:30px 34px}
+.id h1{font-size:clamp(33px,6.2vw,52px)}.id p{color:#c9c9c2;margin-top:10px;max-width:46ch}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.card .btn{background:#f7f7f3;color:#111110}.card .btn.alt{background:none;color:#f7f7f3;box-shadow:inset 0 0 0 1.5px #f7f7f3}
+.card :focus-visible{outline-color:#fff}
+@media(min-width:820px){.id{grid-template-columns:1fr auto;align-items:end}.go{justify-content:flex-end}}
+.sec{padding-block:38px 8px}.sec h2{font-size:27px;margin-bottom:14px}
+.list{display:grid;gap:10px;list-style:none}
+@media(min-width:700px){.list{grid-template-columns:1fr 1fr}}
+.row{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:14px;width:100%;min-height:78px;padding:0 16px 0 0;background:var(--soft);border-radius:8px;overflow:hidden}
+.row>b{align-self:stretch;display:grid;place-items:center;background:var(--c);color:var(--t);font-size:24px;font-stretch:112%;font-weight:800}
+.row span{padding-block:12px}.row strong{display:block;font-weight:700;line-height:1.25}.row small{font-size:14px;color:var(--sub)}
+.row em{font-style:normal;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}.row em small{font-weight:500}
+.row:hover{background:var(--line)}
+.exam{margin-block:34px 0;background:var(--soft);border-radius:8px;overflow:hidden}
+.exam .strip{display:grid;grid-template-columns:repeat(11,1fr);height:12px}
+.exam>div:last-child{display:grid;gap:18px;padding:24px 22px 26px}.exam p{color:var(--sub);margin-top:6px;max-width:56ch}
+.exam h2{margin:0;font-size:27px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-weight:700;margin-bottom:8px;padding:0}
+fieldset label{position:relative}fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
+fieldset span{display:grid;place-items:center;min-height:46px;padding:0 16px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--bg)}
+fieldset input:checked+span{background:var(--ink);color:var(--bg);font-weight:700;box-shadow:none}fieldset input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+@media(min-width:820px){.exam>div:last-child{grid-template-columns:1fr auto auto;align-items:end;padding:28px}}
+.foot{color:var(--sub);font-size:14px;padding-block:34px 44px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.foot button{min-height:44px;text-decoration:underline;text-underline-offset:3px}
+/* soru ekranı */
+.top{position:sticky;top:0;z-index:2;background:var(--c);color:var(--t)}
+.top .w{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;min-height:58px;width:min(760px,100% - 32px)}
+.top button{min-height:44px;padding-inline-end:8px;font-weight:700}.top p{font-weight:700;text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top output{font-weight:800;font-variant-numeric:tabular-nums}
+.top :focus-visible{outline-color:currentColor}
+.seg{display:flex;gap:3px;background:#111110;padding:5px 0}.seg i{flex:1;height:6px;background:#4b4b47;border-radius:1px}.seg i.a{background:#f5f5f1}.seg i.ok{background:#4fd483}.seg i.no{background:#ff6a55}.seg i.cur{box-shadow:0 0 0 2px #f5f5f1}
+.q{width:min(760px,100% - 32px);margin-inline:auto;padding-block:26px 130px}
+.q .tur{color:var(--sub);font-size:15px;font-weight:600}
+.q h2{font-size:clamp(22px,4.6vw,30px);line-height:1.24;font-stretch:105%;margin:8px 0 22px;letter-spacing:-.01em;outline:0}
+.q h2 mark{background:none;color:inherit;border-bottom:3px solid currentColor;padding:0 .3em;min-width:3.4em;display:inline-block;text-align:center}
+.ops{display:grid;gap:10px}
+.ops button{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;min-height:62px;padding:11px 16px 11px 12px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--line);line-height:1.35;transition:box-shadow .12s}
+.ops button b{display:grid;place-items:center;width:36px;height:36px;border-radius:6px;background:var(--soft);font-weight:800}
+.ops button:not(:disabled):hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.ops .sec1{box-shadow:inset 0 0 0 2.5px var(--ink);font-weight:650}.ops .sec1 b{background:var(--ink);color:var(--bg)}
+.ops .ok{background:var(--okb);box-shadow:inset 0 0 0 2.5px var(--ok);font-weight:650}.ops .no{background:var(--nob);box-shadow:inset 0 0 0 2.5px var(--no)}
+.ops .ok b{background:var(--ok);color:var(--bg)}.ops .no b{background:var(--no);color:var(--bg)}
+.ops em{font-style:normal;font-size:14px;font-weight:700}.ops .ok em{color:var(--ok)}.ops .no em{color:var(--no)}
+.ops button:disabled{cursor:default;color:inherit;opacity:1}.ops .sol{opacity:.6}
+.dy{grid-template-columns:1fr 1fr}.dy button{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:96px;font-size:20px;font-weight:700}
+.bos{display:flex;gap:10px;flex-wrap:wrap}.bos input{flex:1 1 220px;min-height:58px;padding:0 16px;border:0;border-radius:8px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink);font-size:19px;font-weight:600}
+.bos input::placeholder{color:var(--sub);font-weight:400}.bos .btn{min-height:58px}
+.fb{margin-top:18px;padding:16px 18px;border-radius:8px}.fb.ok{background:var(--okb)}.fb.no{background:var(--nob)}
+.fb strong{display:block;font-size:19px;font-weight:800}.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--no)}
+.fb p+p{margin-top:4px}.fb small{display:block;color:var(--sub);font-size:14px;margin-top:8px}
+.fb button{min-height:44px;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:2}
+.nav .w{width:min(760px,100% - 32px);display:flex;gap:10px;padding-block:12px}.nav .btn{flex:1}.nav .btn.alt{flex:0 1 auto}.nav .btn:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin-top:28px}
+.grid button{min-height:44px;border-radius:6px;box-shadow:inset 0 0 0 1.5px var(--line);text-align:center;font-weight:700}.grid .a{background:var(--ink);color:var(--bg);box-shadow:none}.grid .cur{outline:3px solid var(--ink);outline-offset:2px}
+.warn{margin-top:20px;padding:16px 18px;border-radius:8px;background:var(--soft)}.warn .go{margin-top:12px}
+/* sonuç */
+.res{background:var(--c);color:var(--t)}.res .w{padding-block:34px 30px;width:min(760px,100% - 32px)}
+.res .n{font-size:clamp(76px,21vw,136px);font-stretch:122%;font-weight:800;line-height:.86;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.res .n small{font-size:.36em;letter-spacing:0;font-weight:700}
+.res h2{font-size:27px;margin-top:20px}.res p{margin-top:6px}
+.res .tik{display:flex;gap:4px;margin-top:22px}.res .tik i{flex:1;height:26px;border-radius:2px;background:currentColor;opacity:.2}.res .tik i.on{opacity:1}
+.sum{width:min(760px,100% - 32px);margin-inline:auto;padding-block:26px 56px;display:grid;gap:30px}.sum h3{font-size:21px;margin-bottom:12px;font-weight:750}
+.br{display:grid;grid-template-columns:minmax(0,12.5em) 1fr 3.2em;gap:6px 12px;align-items:center;font-size:16px;line-height:1.25}.br span{padding-block:4px}.br div{height:16px;background:var(--soft);border-radius:2px;overflow:hidden}.br div i{display:block;height:100%;background:var(--ink)}.br b{text-align:end;font-variant-numeric:tabular-nums}
+.miss{list-style:none;display:grid}.miss li{padding-block:16px;border-top:1px solid var(--line)}.miss p{font-weight:650;line-height:1.35}.miss div{margin-top:6px;font-size:16px}.miss .y{color:var(--no)}.miss .d{color:var(--ok);font-weight:700}.miss small{white-space:nowrap;color:var(--sub);font-size:14px}
+</style>
+<main id="app">
+<section class="card"><div class="bars" id="bars"></div><div class="pluge" id="pluge"></div>
+<div class="w id"><div><h1>Medya Okuryazarlığı testi</h1><p id="durum">11 bölüm ve karışık sınav, toplam 135 soru. Bir çubuğa dokun, o bölümden başla.</p></div><div class="go" id="go"></div></div></section>
+</main>
+<script>
+/* m: çoktan seçmeli (ilk şık doğru, sayfada karıştırılır)  d: doğru/yanlış  b: boşluk doldurma (kabul edilen cevaplar)
+   Biçim: [tür, soru, cevap, açıklama, slayt, (karışık sınavda bölüm no)] */
+const BOLUM=[
+['Medya Okuryazarlığına Giriş','moy01','#f7d21e',0],
+['İlişkili Kavramlar','moy02','#22c1d6',0],
+['Gerektiren Koşullar','moy03','#35b65c',0],
+['Temel Konular ve Kavramlar','moy04','#ee5bb5',0],
+['Eğitim Metotları','moy05','#f0503c',0],
+['Temel Yaklaşımlar','moy06','#2a50d8',1],
+['Medya Okuryazarlığında İletişim','moy07','#ff9226',0],
+['Eleştirel Medya Okuryazarlığı','8. ders','#7a43d1',1],
+['Dijital Medya Okuryazarlığı','8. ders','#0a7c76',1],
+['Medya Okuryazarlığı ve Sosyal Medya','9. ders','#ff9dbb',0],
+['Hukuksal Boyut','9. ders','#c9c9c4',0]];
+const SORU={
+1:[
+['m','Ortak bilgi ve düşünceler sunarak bireyin topluma uyumunu kolaylaştıran medya işlevi hangisidir?',['Toplumsallaştırma','Tanıtım','Denetim ve eleştiri','Eğlendirme'],'Medya bireyi toplumla bütünleştirir ve kamusal yaşama katar.',6],
+['m','Medya eğitiminde “en merkezi kavram” hangisidir?',['Temsil','Estetik','Reklam','Kamuoyu'],'Medya gerçekliği yansıtmaz, onu temsil eden bir resim sunar.',9],
+['m','Medyayı “şeytan” olarak gören eğitimci tutumu hangisidir?',['Medyaya karşıt tutum','Medya hakkında eğitici tutum','Medya ile birlikte tutum','Eleştirel özerklik tutumu'],'Kilise ve bazı tutucu örgütler benimsemişti; bugün geçerliliğini kaybetti.',14],
+['m','Sanatsal zevk ve en iyi medya örneklerinin analizi üzerinde yoğunlaşan modeller hangisidir?',['Estetik modeller','Faydacı modeller','Eğitim-Bilgi modelleri','Sosyokültürel modeller'],'Faydacı modeller pratiğe, Eğitim-Bilgi modelleri teori ve tarihe odaklanır.',17],
+['m','Hangisi medya okuryazarlığının dört beceri alanından biri değildir?',['Ekonomik alan','Bilişsel alan','Duygusal alan','Değerler alanı'],'Dört alan: bilişsel, duygusal, estetik ve değerler.',27],
+['d','“Medya” sözcüğü, Latince “medium” kelimesinin çoğuludur.',true,'Kısaca kitle iletişim araçlarını ifade eder.',4],
+['d','Medya eğitimi, medyayı iyi ya da kötü olarak yargılamayı amaçlar.',false,'Amaç yargılamak değil, bilinçli ve farkındalığı gelişmiş öğrenci yetiştirmektir.',10],
+['d','Okuma-yazma bir kategori, okuryazarlık ise bir derece belirtir.',true,'Okuma-yazma kod çözmeye, okuryazarlık anlamlandırmaya dayanır.',19],
+['b','Medya, hükümeti ve kurumları denetleyip eleştirdiği için “___ güç” olarak nitelendirilir.',['dördüncü','4','4üncü'],'Bu niteleme denetim ve eleştiri işlevinden gelir.',7],
+['b','Medya eğitimi için 18 ilke belirleyen eğitimci Len ___ adını taşır.',['Masterman'],'Medyanın nasıl çalıştığını okul sonrasında da belirleyebilen öğrenciler hedefler.',12]],
+2:[
+['m','Kaynağı hiç belirtilmeyen ya da yanlış gösterilen dezenformasyon hangi türdür?',['Kapalı dezenformasyon','Açık dezenformasyon','Misenformasyon','Otosansür'],'Açık dezenformasyonda kaynak hakkında da bilgi verilir.',9],
+['m','“Enformasyon okuryazarlığı” kavramını 1974’te ilk kullanan kimdir?',['Paul Zurkowski','Manuel Castells','Boris Souveraine','James Montgomery Flagg'],'ABD’de sunduğu bir raporda kullandı.',6],
+['m','Kaynağı belli olan propaganda türü hangisidir?',['Beyaz propaganda','Kara propaganda','Gri propaganda','Sinsi propaganda'],'Karada kaynak dost, gride tarafsız görünür. Sinsi, karanın diğer adıdır.',22],
+['m','Hedef kitlenin ruh durumuna göre mesaj yaratmayı temel ilke edinen ikna unsuru hangisidir?',['Pathos','Logos','Ethos','Stereotip'],'Pathos duygudur; Logos akıl yürütme, Ethos kaynak güvenilirliğidir.',29],
+['m','Hangisi dezenformasyon üretme yollarından biri değildir?',['Bilgiyi farklı kaynaklardan doğrulamak','Bilgiyi eksik sunmak','Doğrudan yalan bilgi üretmek','Çarpıtıcı bilgi eklemek'],'Dördüncü yol, bilgiyi gerçek olmayanla harmanlamaktır.',10],
+['d','Misenformasyonda kasıt ve kötü niyet vardır.',false,'Kasıt dezenformasyonda vardır; misenformasyon kasıtsız hatadır.',8],
+['d','Önyargılar her zaman olumsuzdur.',false,'“Alman arabaları dayanıklıdır” gibi olumlu önyargılar da vardır.',24],
+['d','Denetim, sansürden daha kapsamlı bir kavramdır.',true,'Sansür, denetimin ön denetime odaklanan alt alanıdır.',13],
+['b','İlk ikna kuramcısı olarak kabul edilen düşünür ___ adını taşır.',['Aristo','Aristoteles'],'İkna unsurlarına Retorik adlı eserinde yer verir.',27],
+['b','Bir kişi ya da gruba ilişkin zihnimizdeki bilgi boşluklarını dolduran kalıp yargıya ___ denir.',['stereotip','stereotipler','stereotype'],'Önyargıyla karıştırılır; iki kavram farklıdır ama birbirini tamamlar.',24]],
+3:[
+['m','Kişiden medya içeriklerine karşı alternatif içerik üretmesini bekleyen yaklaşım hangisidir?',['Çözümleyici yaklaşım','Korumacı yaklaşım','Aşılamacı yaklaşım','Ana akım yaklaşım'],'Eleştirel yaklaşımın bir kademe daha geliştirilmiş biçimidir.',7],
+['m','Medya, bilgisayar ve ağ teknolojilerinin bir araya gelmesine ne ad verilir?',['Yöndeşme','Deregülasyon','Tekelleşme','Ticarileşme'],'1990’lara kadar üç ayrı alan olarak değerlendiriliyorlardı.',10],
+['m','Medyanın insanları anında ve aşırı derecede etkilediğini savunan kuram hangisidir?',['Hipodermik İğne Kuramı','Damla hipotezi','Davranışçı kuram','Kutuplaşan inançlar'],'Damla hipotezinde etki zamanla birikir.',22],
+['m','Ayı saldırısı haberinin haftalarca gündemde kalması hangi çarpık inanca örnektir?',['Abartılan sorunlara yönelik inanç','Kutuplaşan inançlar','Olumsuz etkilere odaklı inanç','Medyayı suçlayıcı tutum'],'Arı sokmasından ölenler çok daha fazladır ama haber olmaz.',48],
+['m','Slayttaki TÜİK verisine göre 18 yaş üstünde oranı en yüksek olan hangisidir?',['Televizyon izleme','Akıllı telefon kullanma','İnternet kullanma','Radyo dinleme'],'Televizyon %95, akıllı telefon %90, internet %72, radyo %25.',29],
+['d','Korumacı yaklaşımda birey aktif, eleştirel yaklaşımda pasiftir.',false,'Tam tersidir: Korumacıda pasif, eleştirelde aktiftir.',6],
+['d','Slayta göre medyanın asıl amacı para kazanmaktır.',true,'Program hazırlanırken ticari kaygı ön planda tutulur.',44],
+['d','Analog teknolojide farklı medyaların yöndeşmesi teknik olarak mümkündür.',false,'Yöndeşmeyi dijital teknoloji mümkün kılmıştır.',21],
+['b','McLuhan, kitle iletişim aracının etkisini “___ mesajdır” sözüyle anlatır.',['araç'],'Aracın kendisi doğrudan mesaj hâlini alabilir.',23],
+['b','Doğru medya okuryazarlığı, medya mesajlarına karşı temellendirilmiş bir ___ sağlar.',['kuşkuculuk','kuşku','şüphecilik','şüphe'],'Medya okuryazarı olmayanların tutumu ise temelsiz kuşkuculuktur.',52]],
+4:[
+['m','Vatan, bayrak ve dinî değerleri kullanarak etkilemek hangi reklam tekniğidir?',['Değerlere yapılan gönderme','Geçmişe özlem uyandırmak','Zenginlik belirtisi','Referans gösterme'],'Ramazan ile bir içeceğin özdeşleştirilmesi örnek verilir.',18],
+['m','Bir mesajda ima edilen ve çözümleme gerektiren anlam hangisidir?',['Yan anlam','Ana anlam','Açık anlam','Yalın anlam'],'Ana anlam hemen herkesin anlayacağı kadar açıktır.',45],
+['m','Belgeseller neden diğer türlere göre daha inandırıcı kabul edilir?',['Belge, delil ve arşive dayandıkları için','Kurgu içermeleri mümkün olmadığı için','Reklam almadıkları için','Resmî kurumlarca onaylandıkları için'],'Yine de senaryo gereği çekilmiş belgeseller olabilir.',24],
+['m','“Mucizevi”, “olağan dışı” gibi sözlerle ürünü övmek hangi reklam tekniğidir?',['Abartma','Promosyon','Tekrar','Sürü psikolojisi'],'Ürün olduğundan çok daha iyi gösterilir.',15],
+['m','AIDA modelinin doğru sıralaması hangisidir?',['Dikkat, ilgi, arzu, harekete geçirme','İlgi, dikkat, arzu, harekete geçirme','Dikkat, arzu, ilgi, harekete geçirme','Arzu, dikkat, ilgi, harekete geçirme'],'Attention, Interest, Desire, Action.',13],
+['d','Medya okuryazarlığında reklam, istenmeden sunulan içerik olarak görülür.',true,'Kimse tercihen oturup reklam izlemez.',11],
+['d','Aynı medya mesajını herkes aynı şekilde anlar.',false,'Yaş, eğitim, psikoloji ve deneyim, anlamı değiştirir.',44],
+['d','Haberde seçilen dil ve görüntü, mesajın yeniden inşa edilmesinde rol oynar.',true,'Bunu fark etmenin yolu aynı haberi farklı kaynaklardan izlemektir.',9],
+['b','Yeni iletişim teknolojilerinin içine doğan nesle dijital ___ denir.',['yerliler','yerli','yerlisi'],'Sonradan tanışanlara ise dijital göçmen denir.',37],
+['b','Medya okuryazarlığında temel prensip, içerikleri çözümlemek için ___ sormayı bilmektir.',['soru','sorular'],'Her içerik türünün formatı ve sorulacak soru farklıdır.',6]],
+5:[
+['m','Gösterilen metinle ilgili her öğrencinin algısının not edilip tartışıldığı metot hangisidir?',['İzleme, okuma ve değerlendirme','Karşılaştırma','Okul dışında eğitim','Üretim aktiviteleri'],'Aynı metnin farklı okunabileceği ortaya çıkar.',8],
+['m','Metinleri grup hâlinde oluşturup değerlendirmeye dayanan metot hangisidir?',['İşbirliği','Araştırma','Soru sorma','Çözümleme'],'Takım çalışmasının sinerjisinden yararlanır.',35],
+['m','“Metin ne kadar güvenilir?” sorusu hangi soru grubundadır?',['Bağlam ve güvenilirlik','Yazar, amaç ve kazanç','Teknik ve içerik','İzleyici ve etki'],'Yayımlanma zamanı, mecrası ve kaynağı da bu grupta sorulur.',13],
+['m','“Metnin ana fikri nedir?” sorusu hangi soru grubundadır?',['Teknik ve içerik','İzleyici ve etki','Bağlam ve güvenilirlik','Yazar, amaç ve kazanç'],'Dil, ışık, ses ve kurgu teknikleri de bu gruptadır.',12],
+['m','Sosyal sorumluluk kampanyası için afiş ve kamu spotu hazırlatmak hangi metottur?',['Üretim aktiviteleri','Değerlerin tespiti','Karşılaştırma','Araştırma'],'Öğrenci metni ilk aşamadan son aşamaya kadar üretir.',28],
+['d','Medya okuryazarlığı eğitiminde ağırlık, klasik konu anlatımında olmalıdır.',false,'Daha yenilikçi ve katılımcı metotlar kullanılmalıdır.',5],
+['d','Karşılaştırma tekniği, eğitimin ileri aşamalarında kullanılmaya uygundur.',true,'Aynı haberin farklı mecralardaki farkları incelenir.',33],
+['d','Medya okuryazarlığında “metin” yalnızca yazılı içeriği ifade eder.',false,'Medyadan aktarılabilecek her tür içerik metindir.',2],
+['b','Medya mesajlarının anlaşılması ve ayrıştırılması sürecine ___ denir.',['çözümleme','analiz'],'Öğrenci programı izleyici değil, analizci gözüyle izler.',15],
+['b','Tarihî dizilerin izleyicide oluşturduğu tarih bilgisi “___ tarih anlayışı” olarak nitelenir.',['popüler'],'İzlenme oranı için abartılı ya da asılsız bilgi verilebilir.',19]],
+6:[
+['m','Medya iletilerini “şeytani” olarak gören yaklaşım hangisidir?',['Korumacı Yaklaşım','Aşılamacı Yaklaşım','Güçlendirmeci Yaklaşım','Çözümlemeci Yaklaşım'],'Aşılamacı ise iletileri “mikrop” olarak görür.',13],
+['m','Danimarka ve Avusturya hangi yaklaşımın örneği olarak verilir?',['Çözümlemeci Yaklaşım','Korumacı Yaklaşım','Aşılamacı Yaklaşım','Eleştirel Yaklaşım'],'Danimarka’da eğitim hem çözümlemeyi hem üretimi içerir.',30],
+['m','Slayta göre günümüzde en çok savunulan yaklaşım hangisidir?',['Eleştirel Yaklaşım','Korumacı Yaklaşım','Aşılamacı Yaklaşım','Güçlendirmeci Yaklaşım'],'Eğitim korumacıdan eleştirele doğru dönüşmüştür.',40],
+['m','2002’deki “Gençler İçin Medya Eğitimi” semineri hangi ülkede yapıldı?',['İspanya','Almanya','Avusturya','Danimarka'],'Sevilla’da yapıldı. 1982 Grunwald ise Almanya’dadır.',38],
+['m','Jols ve Thoman’a göre bireyin sahip olması gereken iki temel yetenek hangisidir?',['Eleştirel düşünme ve kendini ifade etme','Araştırma ve ezberleme','Dinleme ve not alma','Empati kurma ve ikna etme'],'Demokrasiyi benimsemiş vatandaş olmanın koşulu sayarlar.',26],
+['d','Güçlendirmeci Yaklaşım, Aşılamacı ve Korumacı yaklaşımlara tepki olarak doğmuştur.',true,'Medyadan uzak durmanın mümkün olmadığını kabul eder.',24],
+['d','Bireyin medya okuryazarlık düzeyi sabittir, sonradan geliştirilemez.',false,'Düzey dinamiktir ve geliştirilebilir.',4],
+['d','Eleştirel Yaklaşım’da analizler karşılaştırma ve tezatlıklarla yapılır.',true,'SWOT analizi de bu yaklaşımda kullanılabilir.',33],
+['b','Aşılamacı Yaklaşım’da birey zihni, boş levha anlamındaki “tabula ___” olarak görülür.',['rasa','rosa'],'İletilerin boş levhaya yazılır gibi zihne yazılabileceği varsayılır.',10],
+['b','Korumacı Yaklaşım’da en çok kullanılan nicel araştırma aracı ___ olmuştur.',['anket','anketler'],'İstatistiksel genelleme yapmaya imkân verir.',18]],
+7:[
+['m','İletinin gönderilmeden önce kaynak tarafından biçimlendirilmesine ne denir?',['Kodlama','Kod açma','Geri bildirim','Etkileşim'],'Kod açmayı ise alıcı yapar.',15],
+['m','Ders sırasında dışarıdan gelen araba sesi hangi gürültü türüdür?',['Fiziksel gürültü','Psikolojik gürültü','Nöro-fizyolojik gürültü','Kültürel gürültü'],'Fiziksel gürültü kanalda yer alır.',20],
+['m','En hızlı geri bildirim hangi ortamda mümkündür?',['Yüz yüze iletişimde','Televizyon yayınında','Gazete haberinde','Radyo programında'],'Geri bildirim, iletişimin devamını sağlar.',19],
+['m','En çok kullanılan iletişim modeli hangisidir?',['Shannon ve Weaver modeli','AIDA modeli','Bankacı Eğitim Modeli','SWOT modeli'],'1949 tarihlidir.',9],
+['m','Kişinin hangi iletinin kendisine faydalı olacağına karar verdiği süreç hangisidir?',['Anlamlandırma','Tanıma','Erişim','İletme'],'Değerlendirme ve çözümlemeden sonra gelir.',32],
+['d','İletişimde alıcı yalnızca tek bir kişi olabilir.',false,'Alıcı birey, grup veya toplum olabilir.',17],
+['d','Geri bildirim, çift yönlü iletişimin zorunlu bir öğesidir.',true,'Gerçekleşmezse iletişim tek yönlü kalabilir.',19],
+['d','İletide somut semboller yerine soyut olanlar tercih edilmelidir.',false,'Somut, alıcının tanıdığı semboller seçilmelidir.',13],
+['b','İletişim kavramı, “bölüşmek, paylaşmak” anlamındaki Latince ___ kelimesinden gelir.',['communis'],'Kelimenin anlamlarından biri de “ortak”tır.',5],
+['b','İletinin alıcıya ulaştırılırken izlediği yola ___ denir.',['kanal'],'Bugün en etkili kanal medyadır.',14]],
+8:[
+['m','Giroux’nun mevcut eğitim yaklaşımını eleştirirken ona verdiği ad hangisidir?',['Şirket Kültürü Eğitim Modeli','Bankacı Eğitim Modeli','Sorun Tanımlayıcı Eğitim','Ses Siyaseti'],'Öğretmen sunan, öğrenci tüketen konumundadır. Bankacı model Freire’nindir.',14],
+['m','Ders izlencelerinin içinde saklı olan ideolojiyi ifade eden kavram hangisidir?',['Örtük müfredat','Öz-düşünümsellik','Retorik şema','Çok kültürlülük'],'Gizli müfredat da denir.',16],
+['m','Öğüt, ironi ve hiciv gibi üslupları bilmeyi ifade eden Potter şeması hangisidir?',['Retorik şema','Anlatı şeması','Karakter şeması','Dekor şeması'],'Karakter şeması kalıp yargıları, dekor şeması mekânı bilmektir.',37],
+['m','Bir olayı toplumsal, siyasi ve ekonomik artalanıyla ele almak eleştirel pedagojinin hangi öğesidir?',['Bağlam','Diyalog','Öz-düşünümsellik','Süreklilik'],'Üç öğe: öz-düşünümsellik, bağlam ve diyalog.',15],
+['m','Kellner’e göre eleştirel medya okuryazarlığı alanı hangi konuyu ihmal etmiştir?',['Bilgisayar okuryazarlığı','Haber okuryazarlığı','Reklam okuryazarlığı','Sinema okuryazarlığı'],'Kuramsallaştırılması gerektiğini vurgular.',30],
+['d','Eleştirel medya okuryazarlığı, kültürel çalışmalar ekolü ile eleştirel pedagojiyi birleştirir.',true,'İkisi de egemen olana karşı sorgulamayı esas alır.',22],
+['d','“O doğrudur, çünkü ben öyle inanıyorum” cümlesi eleştirel bir bakış açısıdır.',false,'Eleştirel olan: “Ona inanıyorum ama o doğru olmayabilir.”',7],
+['d','Potter’a göre bir kişi hiç medya okuryazarı olmayabilir.',false,'Sıfır noktası da en üst nokta da yoktur; herkes çizginin bir yerindedir.',32],
+['b','Freire, bilginin aktarılıp ezberlendiği klasik eğitime “___ Eğitim Modeli” adını verir.',['bankacı','banka','bankacılık'],'Karşı önerisi Sorun Tanımlayıcı Eğitim’dir.',12],
+['b','Eleştirel düşünme temelde “___” sorusuna yanıt arar.',['neden','niçin','niye'],'Düşünmek soru sormakla başlar.',5]],
+9:[
+['m','Kullanıcının iletişimi istediği zaman başlatıp dondurabilmesi, Rogers’ın hangi imkânıdır?',['Eşzamanlılık','Kitlesizleştirme','Karşılıklı iletişim','Görselleştirme'],'Slayttaki adı eşzamanlılıktır. Kontrol kaynaktan alıcıya kayar.',60],
+['m','“Sandviç Kuşağı” olarak da adlandırılan kuşak hangisidir?',['Bebek Patlaması','Gelenekselciler','X Kuşağı','Y Kuşağı'],'1945-1965 arasında doğanlardır. Kayıp Kuşak ise X’tir.',67],
+['m','Dikkat süresi oldukça kısa olan bireyler için kullanılan ad hangisidir?',['Çekirge zihin','Zaplayan nesil','Oyun kuşağı','Dijital göçmen'],'Konu yerine önceki ya da sonraki konuya odaklanırlar.',71],
+['m','İçeriğin parçalara bölünüp eklenip çıkarılabilmesi, dijital kültürün hangi özelliğidir?',['Parçalanma ve kolaj','Hızlanma','Görselleştirme','Nicelleşme'],'Kaynaklar teknik olarak bit ve baytlara bölünür.',85],
+['m','Hangisi büyük verinin “5V” özelliklerinden biri değildir?',['Ücretsizlik','Hız','Çeşitlilik','Değer'],'Ücretsizlik açık verinin özelliğidir. 5V: çeşitlilik, hız, büyüklük, doğrulama, değer.',87],
+['d','Açık veri, yalnızca telif sahibinin izniyle kullanılabilen veridir.',false,'Telif ve patent denetimine tabi olmadan herkes kullanabilir.',88],
+['d','Dijital göçmenler, teknolojik araçlarla sonradan tanışan bireylerdir.',true,'Teknolojinin içinde büyüyenler dijital yerlidir.',70],
+['d','Dijital okuryazarlık, dijital vatandaşlığın alt boyutlarından biridir.',true,'Toplam dokuz boyuttan biridir.',44],
+['b','Transmedya kavramını ilk kez Henry ___ kullanmıştır.',['Jenkins'],'“Medyanın ötesinde” anlamına gelir.',80],
+['b','Dijital teknolojiye erişimi olanlarla olmayanlar arasındaki farka dijital ___ denir.',['uçurum','bölünme','eşitsizlik'],'Dijital bölünme ve dijital eşitsizlik de denir.',73]],
+10:[
+['m','“Küçük dünya” fenomenini 1967’de posta deneyiyle ortaya koyan kimdir?',['Stanley Milgram','John Arundel Barnes','Howard Rheingold','Jared Cohen'],'Barnes ise 1954’te “sosyal ağ” kavramını kullandı.',7],
+['m','YouTube’u kuran üç kişi daha önce hangi şirkette çalışıyordu?',['PayPal','Google','Facebook','Microsoft'],'Chad Hurley, Steve Chen ve Jawed Karim, 2005.',15],
+['m','Sanal cemaatlerin en çok kabul gören tanımı kime aittir?',['Howard Rheingold','Stanley Milgram','Kevin Systrom','Mayfield'],'İnternet aracılığıyla yaratılan sosyal gruplar olarak tanımlar.',36],
+['m','Slayttaki 2019 verisine göre Türkiye’de en çok kullanıcısı olan platform hangisidir?',['Facebook','Instagram','Twitter','LinkedIn'],'Facebook 43, Instagram 38, Twitter 9, LinkedIn 7,2 milyon.',25],
+['m','Toplumsal eylemleri klavye başından örgütleyen, daha aktif gruba ne denir?',['Kliktivist','Slaktivist','Dijital göçmen','Zaplayan nesil'],'Slaktivist risk almadan yalnızca destek verir.',38],
+['d','Aktivizm, protestodan farklı olarak temeline değişimi koyar.',true,'Protesto ters tepki oluşturan bir reaksiyondur.',34],
+['d','Çocukları sosyal medyadan tamamen uzak tutmak en doğru yaklaşımdır.',false,'Onlara bu mecralara yönelik bilinç vermek daha doğrudur.',43],
+['d','Sosyal medyayı kullanıp kullanmamak, sosyal medya okuryazarlığının kapsamındadır.',false,'Kapsamı riskleri bilmek, sorgulamak ve önlem almaktır.',43],
+['b','Mayfield’a göre sosyal medyanın özellikleri: katılım, açıklık, diyalog, bağlantılılık ve ___.',['topluluk','topluluklar'],'Kişi veya grupların bir araya gelmesini ifade eder.',9],
+['b','Slaktivizm, “activism” ile tembel anlamındaki “___” kelimesinden türetilmiştir.',['slacker','slack'],'İlk kez 1995’te kullanıldı.',38]],
+11:[
+['m','Düzeltme ve cevap hakkı Anayasa’nın hangi maddesinde düzenlenir?',['32. madde','26. madde','28. madde','29. madde'],'26 açıklama ve yayma, 28 basın, 29 yayın hakkıdır.',63],
+['m','Basın Kanunu’na göre günlük süreli yayın, cevap yazısını en geç kaç gün içinde yayımlar?',['3 gün','7 gün','10 gün','15 gün'],'Televizyonda bu süre 7 gündür.',68],
+['m','Saldırı henüz yok ama olacağına dair işaretler varsa hangi dava açılır?',['Saldırının önlenmesi davası','Saldırının durdurulması davası','Tespit davası','Manevi tazminat davası'],'Örnek: Ünlünün özel hayatına dair programın reklamının dönmesi.',84],
+['m','Yaygın süreli yayın, ülkenin en az yüzde kaçında yayımlanmalıdır?',['%70','%50','%60','%80'],'Ayrıca her coğrafi bölgede en az bir ilde olmalıdır.',66],
+['m','Fiilî zarar ile yoksun kalınan kârı kapsayan zarar türü hangisidir?',['Maddi zarar','Manevi zarar','Cezai zarar','İtibari zarar'],'Manevi zarar, yaşanan acı ve üzüntüyü ifade eder.',85],
+['d','Süreli yayın çıkarabilmek için önceden izin almak gerekir.',false,'Anayasa madde 29: İzin ve malî teminat şartı konamaz.',62],
+['d','Kişilik hakları devredilebilir ve miras yoluyla geçer.',false,'Devredilemez, haczedilemez ve mirasla geçmez.',76],
+['d','Saldırının durdurulması davasında ihlal edenin kusurlu olması şart değildir.',true,'Hukuka aykırılık aranır, kusur aranmaz.',83],
+['b','İfade özgürlüğü, Avrupa İnsan Hakları Sözleşmesi’nin ___. maddesinde düzenlenir.',['10','on','onuncu'],'Türkiye de sözleşmeye taraftır.',51],
+['b','5187 sayılı Basın Kanunu ___ yılı tarihlidir.',['2004'],'9.6.2004 tarihlidir ve 5680 sayılı kanunu kaldırmıştır.',64]],
+x:[
+['m','Medya okuryazarlığının ilk tanımı hangi yılda yapılmıştır?',['1978','1974','1982','1983'],'Tanım Sirkka Minkinken’e aittir. 1974 enformasyon okuryazarlığıdır.',21,1],
+['m','Patrice Aufderheide medya okuryazarlığı için kaç ilke sıralar?',['8','5','10','18'],'18 ilke Len Masterman’ındır.',22,1],
+['d','Estetik öğeler yalnızca sanat ürünlerinde bulunur, haber metninde bulunmaz.',false,'Haber metninde, sloganda ve reklamda da bulunabilir.',29,1],
+['b','Öğrencinin öğretmen yokken de eleştirel yaklaşabilmesine eleştirel ___ denir.',['özerklik'],'Medya eğitiminin başarılı olduğunun göstergesidir.',11,1],
+['m','MÖ 213’te uygulanan ve ilk sansür kabul edilen olay nerede yaşandı?',['Çin','Mısır','Roma','Yunanistan'],'İmparator Shi Huang Di, bilim dışı kitapları yaktırdı.',14,2],
+['b','Kişinin baskı olmadan kendi çalışmasını kısıtlamasına ___ denir.',['otosansür','öz sansür'],'Başkalarının hassasiyetine saygı gözetilir.',15,2],
+['d','Propaganda tek yönlü bir iletişimdir ve tek taraflı yarar gözetir.',true,'Bu yönüyle reklam ve halkla ilişkilerden ayrılır.',20,2],
+['m','Slaytta, bir dizideki mesajdan sonra arttığı belirtilen olumlu davranış hangisidir?',['Kan bağışı','Kitap okuma','Geri dönüşüm','Spor yapma'],'Kampanya ilk etapta ilgi görmemişti.',28,3],
+['d','Görsel öğelerin içeriğin kendisi hâline gelmesi, onları manipülasyona daha açık kılar.',true,'Kitleler çoğunlukla görüntüyle manipüle edilir.',33,3],
+['b','Eğlendirirken bilgilendirmeye ___ adı verilir.',['infotainment'],'Haber bülteninde komik video buna örnektir.',34,4],
+['m','Basının yürüttüğü görevi kendi kendine denetlemesine ne denir?',['Öz denetim','Ön denetim','Sansür','Deregülasyon'],'En doğru ve kalıcı önlem sayılır.',47,4],
+['m','Bir olayı kontrollü biçimde canlandırıp taklit etmeye dayanan metot hangisidir?',['Rol ve simülasyon','Çözümleme','Karşılaştırma','Soru sorma'],'Hayalî ajans kurdurmak buna örnektir.',23,5],
+['d','Medya, toplumun değerlerini aktarır ama onları dönüştüremez.',false,'Değerleri dönüştürebilir, hatta yeni değerler oluşturabilir.',20,5],
+['m','Aşılamacı Yaklaşım’ı benimseyenlere en iyi örnek hangisidir?',['Afrika’daki gelişmemiş ülkeler','Japonya ve Hong Kong','Danimarka ve Avusturya','Hindistan'],'Japonya ve Hong Kong korumacı yaklaşımın örneğidir.',12,6],
+['b','1982’deki Medya Eğitimi Bildirisi, Almanya’nın ___ kentinde yayımlandı.',['Grunwald','Grünwald'],'UNESCO düzenledi.',36,6],
+['m','Hedefin kendisine ulaşan iletiyi seçici algılaması hangi gürültüye örnektir?',['Psikolojik gürültü','Fiziksel gürültü','Nöro-fizyolojik gürültü','Teknik gürültü'],'İletiyi unutmak da bu türe girer.',20,7],
+['d','Kod açma işlemini kaynak gerçekleştirir.',false,'Kaynak kodlar, alıcı kodu açar.',16,7],
+['m','Eleştirel pedagojinin “Ses Siyaseti”ne dayanması gerektiğini savunan kimdir?',['Henry A. Giroux','Paulo Freire','Douglas Kellner','James Potter'],'Freire’nin önerisi Sorun Tanımlayıcı Eğitim’dir.',15,8],
+['m','Hangisi eleştirel medya çalışmalarının genel özelliklerinden biri değildir?',['Politik bakıştan uzak durmak','Şüpheci olmak','Analiz yapmak ve yorumlamak','Toplumsal adaleti gözetmek'],'Tam tersine politik bir bakış açısına sahiptir.',19,8],
+['m','1994-2003 arasında doğan, konuşmak yerine yazışmayı tercih eden kuşak hangisidir?',['Milenyum Kuşağı','Z Kuşağı','Y Kuşağı','X Kuşağı'],'Kısaltmalardan oluşan bir dil kullanırlar.',68,9],
+['b','Dijital vatandaşlık toplam ___ boyutta incelenir. (sayı yaz)',['9','dokuz'],'Şekilde sekiz görünür, dijital sağlık eksiktir.',63,9],
+['d','Operasyonel ve formal beceriler, ortam-ilişkili beceriler arasındadır.',true,'Enformasyon, iletişim, içerik yaratma ve stratejik beceriler ise içerik-ilişkilidir.',75,9],
+['m','Facebook hangi yıl kuruldu?',['2004','2003','2005','2006'],'4 Şubat 2004. YouTube 2005, Twitter 2006.',14,10],
+['m','Radyo ve televizyonda cevap yazısı en geç kaç gün içinde yayınlanır?',['7 gün','3 gün','10 gün','15 gün'],'Aynı saat ve programda yayınlanır. Günlük gazetede süre 3 gündür.',73,11],
+['b','Anayasa madde 28: “Basın hürdür, ___ edilemez.”',['sansür'],'Basın hürriyetini düzenleyen maddedir.',60,11]]
+};
+
+{
+const $=(s,r=document)=>r.querySelector(s),app=$('#app'),evHTML=app.innerHTML;
+const kac=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TUR={m:'Çoktan seçmeli',d:'Doğru mu, yanlış mı?',b:'Boşluk doldurma'},H='ABCD',ANAHTAR='mo-test-1';
+let S={en:{},yanlis:[],otu:{},sure:'0'},gorunum='',sayac=0,uyari=false,taslak='';
+const oku=()=>{try{const v=JSON.parse(localStorage.getItem(ANAHTAR));if(v&&v.en)S={...S,...v}}catch(e){}};
+const yaz=()=>{try{localStorage.setItem(ANAHTAR,JSON.stringify(S))}catch(e){}};
+const sor=id=>{const [k,i]=id.split('-');const q=SORU[k][i],b=k==='x'?q[5]:+k;return{t:q[0],s:q[1],c:q[2],a:q[3],sl:q[4],b}};
+const kar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const renk=v=>+v?`--c:${BOLUM[v-1][2]};--t:${BOLUM[v-1][3]?'#fff':'#111110'}`:'--c:#111110;--t:#f7f7f3';
+const ad=v=>v==='x'?'Karışık sınav':v==='w'?'Yanlışlarım':BOLUM[v-1][0];
+const KIS=['Bölümü baştan tekrar etmek iyi olur.','Biraz daha tekrar gerekiyor.','İyi gidiyorsun, birkaç nokta eksik.','Çok iyi, neredeyse tamam.','Tam puan!'];
+
+/* boşluk denetimi: büyük-küçük harf, Türkçe karakter ve tek harflik yazım hatası tolere edilir */
+const duz=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+const uzak=(a,b)=>{if(Math.abs(a.length-b.length)>1)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(n[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!==b[j-1]));p=n}return p[b.length]};
+const bosBak=(v,c)=>{const x=duz(v);if(!x)return 0;if(c.some(k=>duz(k)===x))return 1;return c.some(k=>{const d=duz(k);return d.length>=5&&!/\d/.test(d)&&uzak(d,x)<=1})?2:0};
+const dogruMu=(id,v)=>{const q=sor(id);return v==null?false:q.t==='m'?v===0:q.t==='d'?v===q.c:bosBak(v,q.c)>0};
+const sonucOf=(o,id)=>o.el&&o.el[id]?true:dogruMu(id,o.cev[id]);
+const dogruYazi=q=>q.t==='m'?q.c[0]:q.t==='d'?(q.c?'Doğru':'Yanlış'):q.c[0];
+const cevYazi=(q,v)=>v==null||v===''?'Boş bırakıldı':q.t==='m'?q.c[v]:q.t==='d'?(v?'Doğru':'Yanlış'):v;
+const kayit=(id,ok)=>{const s=new Set(S.yanlis);ok?s.delete(id):s.add(id);S.yanlis=[...s]};
+
+const basla=(v,idler)=>{const l=kar(idler||(v==='w'?S.yanlis:SORU[v].map((_,i)=>v+'-'+i))),s={};
+ l.forEach(id=>{if(sor(id).t==='m')s[id]=kar([0,1,2,3])});
+ S.otu[v]={l,s,cev:{},el:{},i:0,bit:0,son:v==='x'&&+S.sure?Date.now()+S.sure*6e4:0};uyari=false;taslak='';yaz()};
+const git=v=>{const h=v?(v==='x'?'sinav':v==='w'?'yanlislarim':'bolum-'+v):'';if(location.hash.slice(1)===h)ciz();else{try{location.hash=h}catch(e){}gorunum=v;ciz()}};
+const yol=()=>{const h=location.hash.slice(1);const m=h.match(/^bolum-(\d+)$/);return h==='sinav'?'x':h==='yanlislarim'?'w':m&&SORU[m[1]]?m[1]:''};
+
+function ev(){
+ app.innerHTML=evHTML;const top=BOLUM.reduce((t,_,i)=>t+(S.en[i+1]||0),0),coz=BOLUM.filter((_,i)=>S.en[i+1]!=null).length;
+ $('#bars').innerHTML=BOLUM.map((b,i)=>`<button data-git="${i+1}" style="${renk(i+1)}" aria-label="${i+1}. bölüm, ${b[0]}${S.en[i+1]!=null?', en iyi '+S.en[i+1]+' / 10':''}"><span class="dots">${Array.from({length:10},(_,k)=>`<i class="${9-k<(S.en[i+1]||0)?'on':''}"></i>`).join('')}</span><b>${i+1}</b></button>`).join('');
+ $('#pluge').innerHTML=BOLUM.map((_,i)=>`<i style="background:${BOLUM[10-i][2]}"></i>`).join('');
+ if(coz)$('#durum').textContent=`${coz} bölüm çözdün, ${top} / 110 puandasın. Çubuktaki her dolu çizgi bir doğru cevap.`;
+ const acik=v=>S.otu[v]&&!S.otu[v].bit&&Object.keys(S.otu[v].cev).length;
+ const sira=BOLUM.findIndex((_,i)=>acik(i+1)),yeni=BOLUM.findIndex((_,i)=>S.en[i+1]==null),hed=sira>=0?sira:yeni;
+ $('#go').innerHTML=(hed>=0?`<button class="btn" data-git="${hed+1}">${sira>=0?'Kaldığın yerden: ':''}${hed+1}. ${sira>=0?'bölüm':'bölümü çöz'}</button>`:'')+`<button class="btn alt" data-in="exam">Karışık sınav</button>`;
+ const ax=acik('x');
+ app.insertAdjacentHTML('beforeend',`<div class="w sec"><h2>Bölümler</h2><ul class="list">${BOLUM.map((b,i)=>`<li><button class="row" data-git="${i+1}" style="${renk(i+1)}"><b>${i+1}</b><span><strong>${b[0]}</strong><small>${b[1]}, 10 soru${acik(i+1)?', yarım kaldı':''}</small></span>${S.en[i+1]!=null?`<em>${S.en[i+1]}<small>/10</small></em>`:'<em><small>Başla</small></em>'}</button></li>`).join('')}
+ <li><button class="row" data-git="w" style="${renk('w')}" ${S.yanlis.length?'':'disabled'}><b>${S.yanlis.length}</b><span><strong>Yanlışlarım</strong><small>${S.yanlis.length?'Yanlış yaptıkların burada toplanır, doğru yapınca silinir':'Henüz yanlışın yok, yaptıkça burada toplanır'}</small></span>${S.yanlis.length?'<em><small>Çöz</small></em>':'<em></em>'}</button></li></ul>
+ <section class="exam" id="exam"><div class="strip">${BOLUM.map(b=>`<i style="background:${b[2]}"></i>`).join('')}</div><div><div><h2>Karışık sınav</h2><p>Bütün bölümlerden 25 ayrı soru. Cevaplar sınav bitince açılır, sorular arasında gezebilirsin.${S.en.x!=null?` En iyi sonucun ${S.en.x} / 25.`:''}</p></div>
+ <fieldset ${ax?'hidden':''}><legend>Süre</legend>${[['0','Süresiz'],['25','25 dk'],['40','40 dk']].map(([v,t])=>`<label><input type="radio" name="sure" id="sure-${v}" value="${v}" ${S.sure===v?'checked':''}><span>${t}</span></label>`).join('')}</fieldset>
+ <button class="btn" data-git="x">${ax?'Sınava devam et':'Sınavı başlat'}</button></div></section></div>
+ <div class="w foot"><p>Sorular ders slaytlarından hazırlandı. İlerlemen yalnızca bu tarayıcıda saklanır.</p>${coz||S.en.x!=null?'<button data-sil="1">İlerlemeyi sıfırla</button>':''}</div>`);
+}
+
+function soru(){
+ const v=gorunum,o=S.otu[v],id=o.l[o.i],q=sor(id),sinav=v==='x',cv=o.cev[id],bitti=!sinav&&cv!=null,ok=bitti&&sonucOf(o,id),n=o.l.length;
+ const seg=o.l.map((d,i)=>`<i class="${i===o.i?'cur ':''}${o.cev[d]==null?'':sinav?'a':sonucOf(o,d)?'ok':'no'}"></i>`).join('');
+ let g='';
+ if(q.t==='m')g=`<div class="ops">${o.s[id].map((c,i)=>{const cl=bitti?(c===0?'ok':c===cv?'no':'sol'):cv===c?'sec1':'';return`<button data-cev="${c}" class="${cl}" ${bitti?'disabled':''} ${sinav?`aria-pressed="${cv===c}"`:''}><b>${H[i]}</b><span>${kac(q.c[c])}</span>${bitti&&c===0?'<em>Doğru</em>':bitti&&c===cv?'<em>Senin cevabın</em>':''}</button>`}).join('')}</div>`;
+ if(q.t==='d')g=`<div class="ops dy">${[true,false].map(c=>{const cl=bitti?(c===q.c?'ok':c===cv?'no':'sol'):cv===c?'sec1':'';return`<button data-dy="${c?1:0}" class="${cl}" ${bitti?'disabled':''} ${sinav?`aria-pressed="${cv===c}"`:''}>${c?'Doğru':'Yanlış'}</button>`}).join('')}</div>`;
+ if(q.t==='b'&&!bitti)g=`<form class="bos" id="bosf"><input id="bos" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Boşluğa gelecek kelime" placeholder="Cevabını yaz" value="${kac(sinav?cv||'':taslak)}">${sinav?'':'<button class="btn">Kontrol et</button>'}</form>`;
+ const yazim=bitti&&q.t==='b'&&ok&&bosBak(cv,q.c)===2;
+ const fb=bitti?`<div class="fb ${ok?'ok':'no'}" role="status"><strong>${ok?'Bildin':'Bilemedin'}</strong>${q.t==='b'?`<p>${yazim?'Küçük bir yazım farkı var, doğru yazımı: ':'Cevap: '}<b>${kac(q.c[0])}</b>${ok&&!yazim?'':`. Sen: ${kac(cevYazi(q,cv))}`}</p>`:''}<p>${kac(q.a)}</p><small>${BOLUM[q.b-1][1]}, slayt ${q.sl}</small>${q.t==='b'&&!ok&&cv?'<button data-el="1">Aynı anlamda yazdım, doğru say</button>':''}</div>`:'';
+ const metin=kac(q.s).replace('___',`<mark>${bitti?kac(q.c[0]):'&nbsp;'}</mark>`),bos=o.l.filter(d=>o.cev[d]==null).length;
+ app.innerHTML=`<div class="top" style="${renk(v)}"><div class="w"><button data-git="">Çık</button><p>${+v?v+'. ':''}${ad(v)}</p><output id="sag">${o.i+1} / ${n}</output></div><div class="seg" aria-hidden="true">${seg}</div></div>
+ <article class="q"><p class="tur">${sinav?`${o.i+1}. soru, `+TUR[q.t].toLocaleLowerCase('tr'):TUR[q.t]+(v==='w'?`, ${q.b}. bölüm`:'')}</p><h2 tabindex="-1" id="sm">${metin}</h2>${g}${fb}
+ ${sinav?`<div class="grid" role="group" aria-label="Sorular">${o.l.map((d,i)=>`<button data-i="${i}" class="${o.cev[d]!=null?'a ':''}${i===o.i?'cur':''}" aria-label="${i+1}. soru${o.cev[d]!=null?', cevaplandı':''}">${i+1}</button>`).join('')}</div>`:''}
+ ${uyari?`<div class="warn" role="alert"><p><b>${bos} soru boş.</b> Yine de bitirmek istiyor musun?</p><div class="go"><button class="btn" data-bit="1">Sınavı bitir</button><button class="btn alt" data-bosa="1">Boş soruya git</button></div></div>`:''}</article>
+ <div class="nav"><div class="w">${sinav?`<button class="btn alt" data-gez="-1" ${o.i?'':'disabled'}>Önceki</button>${o.i<n-1?'<button class="btn" data-gez="1">Sonraki</button>':''}${o.i===n-1||!bos?'<button class="btn" data-son="1">Bitir</button>':''}`:`<button class="btn" data-gez="1" ${bitti?'':'disabled'}>${o.i===n-1?'Sonucu gör':'Sonraki soru'}</button>`}</div></div>`;
+ saat();
+}
+function bitir(){const v=gorunum,o=S.otu[v];o.bit=Date.now();let d=0;o.l.forEach(id=>{const ok=sonucOf(o,id);d+=ok;if(v==='x')kayit(id,ok)});o.d=d;if(v!=='w'&&!o.tekrar)S.en[v]=Math.max(S.en[v]||0,d);uyari=false;yaz();ciz()}
+function sonuc(){
+ const v=gorunum,o=S.otu[v],n=o.l.length,d=o.d,hata=o.l.filter(id=>!sonucOf(o,id)),or=d/n,k=or===1?4:or>=.8?3:or>=.6?2:or>=.4?1:0;
+ const grup=f=>{const m=new Map();o.l.forEach(id=>{const g=f(sor(id));const e=m.get(g)||[0,0];e[0]+=sonucOf(o,id);e[1]++;m.set(g,e)});return m};
+ const cub=(m,adf)=>`<div class="br">${[...m].map(([g,[a,b]])=>`<span>${adf(g)}</span><div><i style="width:${a/b*100}%"></i></div><b>${a}/${b}</b>`).join('')}</div>`;
+ const T={m:'Çoktan seçmeli',d:'Doğru yanlış',b:'Boşluk doldurma'};
+ const sonraki=+v&&v<11?+v+1:0;
+ app.innerHTML=`<section class="res" style="${renk(v)}"><div class="w"><div class="n">${d}<small> / ${n}</small></div><h2 tabindex="-1" id="sm">${+v?v+'. ':''}${ad(v)}</h2><p>${KIS[k]}</p><div class="tik" aria-hidden="true">${o.l.map(id=>`<i class="${sonucOf(o,id)?'on':''}"></i>`).join('')}</div></div></section>
+ <div class="sum"><div class="go">${hata.length?`<button class="btn" data-hata="1">Yanlışları tekrar çöz (${hata.length})</button>`:sonraki?`<button class="btn" data-git="${sonraki}">${sonraki}. bölüme geç</button>`:''}${v!=='w'?'<button class="btn alt" data-yeni="1">Baştan çöz</button>':''}${hata.length&&sonraki?`<button class="btn alt" data-git="${sonraki}">${sonraki}. bölüme geç</button>`:''}<button class="btn alt" data-git="">Bölümler</button></div>
+ <section><h3>Soru türüne göre</h3>${cub(new Map([...grup(q=>q.t)].sort((a,b)=>'mdb'.indexOf(a[0])-'mdb'.indexOf(b[0]))),g=>T[g])}</section>
+ ${v==='x'?`<section><h3>Bölüme göre</h3>${cub(new Map([...grup(q=>q.b)].sort((a,b)=>a[0]-b[0])),g=>g+'. '+BOLUM[g-1][0])}</section>`:''}
+ ${hata.length?`<section><h3>Yanlış ve boş cevapların</h3><ul class="miss">${hata.map(id=>{const q=sor(id);return`<li><p>${kac(q.s)}</p><div class="y">Sen: ${kac(cevYazi(q,o.cev[id]))}</div><div class="d">Cevap: ${kac(dogruYazi(q))}</div><div>${kac(q.a)} <small>${BOLUM[q.b-1][1]}, slayt ${q.sl}</small></div></li>`}).join('')}</ul></section>`:''}</div>`;
+}
+function saat(){clearInterval(sayac);const o=S.otu[gorunum];if(!o||!o.son||o.bit)return;const f=()=>{const k=Math.ceil((o.son-Date.now())/1000);if(k<=0){clearInterval(sayac);bosAl();bitir();return}const e=$('#sag');if(e)e.textContent=Math.floor(k/60)+':'+String(k%60).padStart(2,'0')};f();if(!o.bit)sayac=setInterval(f,1000)}
+function ciz(odak=true){clearInterval(sayac);const v=gorunum;
+ if(!v)ev();else{const o=S.otu[v];if(v==='w'&&(!o||o.bit===-1)&&!S.yanlis.length){gorunum='';ev();return}if(!o)basla(v);S.otu[v].bit?sonuc():soru()}
+ if(odak){scrollTo(0,0);const h=$('#sm');if(h)h.focus({preventScroll:true})}}
+const bosAl=()=>{const e=$('#bos');if(!e)return;const o=S.otu[gorunum],id=o.l[o.i];if(gorunum==='x'){const t=e.value.trim();if(t)o.cev[id]=t;else delete o.cev[id];yaz()}};
+const cevapla=c=>{const o=S.otu[gorunum],id=o.l[o.i];if(gorunum!=='x'&&o.cev[id]!=null)return;o.cev[id]=c;if(gorunum!=='x')kayit(id,sonucOf(o,id));uyari=false;taslak='';yaz();const y=scrollY;ciz(false);scrollTo(0,y);if(gorunum!=='x'){const f=$('.fb');if(f)f.scrollIntoView({block:'nearest'});const b=$('.nav .btn');if(b)b.focus({preventScroll:true})}};
+const gez=k=>{bosAl();const o=S.otu[gorunum];if(k>0&&o.i===o.l.length-1){if(gorunum!=='x')bitir();return}o.i=Math.max(0,Math.min(o.l.length-1,o.i+k));uyari=false;taslak='';yaz();ciz()};
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const D=b.dataset,o=S.otu[gorunum];
+ if('git' in D){bosAl();const v=D.git;if(v){const p=S.otu[v];if(!p||p.bit)basla(v)}git(v)}
+ else if(D.in)$('#exam').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+ else if('cev' in D)cevapla(+D.cev);else if('dy' in D)cevapla(D.dy==='1');
+ else if(D.gez)gez(+D.gez);else if(D.i){bosAl();o.i=+D.i;uyari=false;yaz();ciz()}
+ else if(D.el){const id=o.l[o.i];o.el[id]=1;kayit(id,true);yaz();ciz(false)}
+ else if(D.son){bosAl();if(o.l.some(d=>o.cev[d]==null)){uyari=true;ciz(false);$('.warn').scrollIntoView({block:'center'})}else bitir()}
+ else if(D.bit)bitir();else if(D.bosa){o.i=o.l.findIndex(d=>o.cev[d]==null);uyari=false;ciz()}
+ else if(D.yeni){basla(gorunum);ciz()}
+ else if(D.hata){const l=o.l.filter(id=>!sonucOf(o,id));if(gorunum==='x'){basla('w',l);git('w')}else{basla(gorunum,l);S.otu[gorunum].tekrar=1;yaz();ciz()}}
+ else if(D.sil){if(D.sil==='1'){D.sil='2';b.textContent='Emin misin? Silmek için tekrar dokun'}else{S={en:{},yanlis:[],otu:{},sure:S.sure};yaz();ciz()}}
+});
+addEventListener('submit',e=>{e.preventDefault();const i=$('#bos');if(!i)return;if(gorunum==='x'){gez(1);return}if(i.value.trim())cevapla(i.value.trim());else i.focus()});
+addEventListener('input',e=>{if(e.target.id==='bos'){if(gorunum==='x')bosAl();else taslak=e.target.value}});
+addEventListener('change',e=>{if(e.target.name==='sure'){S.sure=e.target.value;yaz()}});
+addEventListener('keydown',e=>{if(!gorunum||e.ctrlKey||e.metaKey||e.altKey||e.target.id==='bos')return;const o=S.otu[gorunum];if(!o||o.bit)return;const k=e.key.toLocaleLowerCase('tr'),i='abcd'.indexOf(k)>=0?'abcd'.indexOf(k):'1234'.indexOf(k);const q=sor(o.l[o.i]);
+ if(q.t==='d'&&(k==='d'||k==='y'))cevapla(k==='d');else if(q.t==='m'&&i>=0&&k.length===1)cevapla(o.s[o.l[o.i]][i]);
+ else if(e.key==='ArrowRight'&&(gorunum==='x'||o.cev[o.l[o.i]]!=null))gez(1);else if(e.key==='ArrowLeft'&&gorunum==='x')gez(-1)});
+addEventListener('hashchange',()=>{const v=yol();if(v!==gorunum){gorunum=v;uyari=false;taslak='';ciz()}});
+const ac=d=>{oku();if(d&&d.S)S=d.S;gorunum=yol()||d&&d.g||'';if(d)taslak=d.t||'';if(gorunum==='w'&&!S.otu.w&&!S.yanlis.length)gorunum='';ciz(false)};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({S,g:gorunum,t:taslak}));
+hot&&hot.ready?hot.ready(ac):ac(hot&&hot.data);
+}
+</script></body></html>
